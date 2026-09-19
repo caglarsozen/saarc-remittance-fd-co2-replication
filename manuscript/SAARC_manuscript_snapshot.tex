@@ -1,0 +1,1065 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+\onehalfspacing
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.08}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The Moderating Role of Financial Development in the Remittance--Environment Nexus: Panel Evidence from Selected SAARC Economies\par}
+\vspace{1.2em}
+{\large Onur Şeyranlıoğlu$^{1,*}$ \qquad Çağlar Sözen$^{2}$\par}
+\vspace{0.7em}
+{\small
+$^{1}$Giresun University, Faculty of Economics and Administrative Sciences, Department of Business Administration, Giresun, Türkiye\\
+$^{2}$Giresun University, Görele School of Applied Sciences, Department of Finance and Banking, Giresun, Türkiye\\
+$^{*}$Corresponding author: \href{mailto:onur.seyranlioglu@giresun.edu.tr}{onur.seyranlioglu@giresun.edu.tr}\\
+ORCID: Onur Şeyranlıoğlu, \href{https://orcid.org/0000-0002-1105-4034}{0000-0002-1105-4034}; 
+Çağlar Sözen, \href{https://orcid.org/0000-0002-3732-5058}{0000-0002-3732-5058}
+}
+\end{center}
+
+\vspace{1em}
+\begin{abstract}
+This study examines whether financial development (FD) moderates the association between personal remittances (REM) and carbon dioxide (CO$_2$) emissions in Bangladesh, India, Maldives, Nepal, and Pakistan, five selected South Asian Association for Regional Cooperation (SAARC) economies, over 1993--2023. The balanced annual panel contains 155 country-year observations. The primary specification uses the Common Correlated Effects Mean Group (CCE-MG) estimator to accommodate heterogeneous slopes and unobserved common factors. Pooled common correlated effects (pooled CCE) and two-way fixed effects with Driscoll--Kraay standard errors (FE-DK) provide comparison estimates. Robustness analyses include a Cross-Sectionally Augmented Autoregressive Distributed Lag (CS-ARDL) model, Augmented Mean Group (AMG) estimation, within-country centering, leave-one-country-out re-estimation, small-$N$ inference sensitivity, and an alternative CO$_2$-per-capita outcome. The centered FD--REM interaction is close to zero and statistically insignificant in CCE-MG ($p=0.952$), pooled CCE ($p=0.839$), and FE-DK ($p=0.151$), while country-specific and leave-one-country-out estimates vary in sign. Energy consumption is the most consistently positive correlate of emissions across the principal specifications, whereas the direct FD and REM coefficients are more estimator- and outcome-dependent. The per-capita analysis produces a positive interaction under FE-DK but not under either CCE estimator. Bootstrap Westerlund tests provide only partial cointegration support, so long-run CS-ARDL coefficients are interpreted as sensitivity evidence. Overall, the results do not establish a stable cross-estimator moderation mechanism and motivate closer attention to the allocation of finance and the energy structure through which remittance-supported activity is realised.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Remittances; financial development; CO$_2$ emissions; SAARC; CCE-MG; CS-ARDL; cross-sectional dependence.
+
+\noindent\textbf{JEL classification:} C23; F24; G21; Q56.
+
+\vspace{0.8em}
+
+\section{Introduction}
+
+Personal remittances (REM) are a major source of household income and external finance in South Asia, while the same economies face persistent pressure from rising energy use, urbanisation, industrialisation, and fossil-fuel dependence. This combination makes the environmental consequences of remittance inflows difficult to infer a priori. Remittances can relax household and firm financing constraints, sustain consumption, housing investment, transport demand, and small-scale production, and thereby raise energy use and emissions. They can also finance cleaner durables, energy-efficiency improvements, education, or productive investment with a lower environmental intensity. The empirical literature accordingly reports positive, negative, asymmetric, and state-dependent relationships between remittances and environmental outcomes \citep{Ahmad2019,Wang2021,Zafar2022,Zhang2022,Uche2022,Dash2024}.
+
+Financial development (FD) introduces a second layer of ambiguity. Greater access to credit can expand investment and consumption, including carbon-intensive activity, but it can also lower financing constraints for cleaner technologies and facilitate the allocation of capital toward energy efficiency and renewable-energy adoption \citep{Tamazian2009,Acheampong2019,Zaidi2019,Zhao2021}. The relevant question is therefore not only whether remittances or FD are associated with emissions separately, but whether the environmental association of remittances changes with the depth of the financial system. In a well-functioning low-carbon financing environment, financial development could weaken any emission-increasing remittance channel. In a credit system oriented toward conventional consumption and production, the same interaction could be neutral or even emission-enhancing.
+
+This moderation question has received much less attention than the separate remittance--environment and finance--environment relationships. Existing interaction-based studies generally report an environmentally favourable role for the remittance--finance interaction, but they differ substantially in country coverage, environmental indicators, time periods, and estimators. \citet{Yang2021} report a mitigating interaction for ecological footprints in Brazil, India, China, and South Africa (BICS). \citet{Mazhar2022} document distribution-dependent remittance, financial-development, and interaction effects in a broad global sample, while \citet{Aljadani2023} obtain a negative FD--REM interaction across quantiles for major remittance recipients. These findings are important, but they do not establish that the same mechanism operates in a small and heterogeneous South Asian macro panel characterised by strong common shocks and large differences in remittance dependence, financial depth, and energy structure.
+
+This study revisits the issue for five selected South Asian Association for Regional Cooperation (SAARC) economies---Bangladesh, India, Maldives, Nepal, and Pakistan---over 1993--2023. Its contribution is deliberately narrower than a claim of universal moderation. First, the paper directly reassesses the FD--remittance interaction in a South Asian panel while treating cross-sectional dependence and country heterogeneity as central econometric features. Second, it distinguishes conventional financial depth from explicitly green finance and leaves the theoretical sign of the interaction open. Third, the empirical design combines a heterogeneous common-factor specification with complementary static, dynamic, small-$N$, country-sensitivity, centering, and outcome-scaling checks. Finally, the data definitions and source-vintage reconciliation are documented transparently so that later revisions to public series are not conflated with the analytical sample used for estimation. Detailed estimator choices are presented in Section~\ref{sec:methods}.
+
+Across the main and sensitivity analyses, the interaction remains weak and changes sign across several country-level and estimator-based checks, while energy consumption displays the most stable positive association with emissions. The contribution is therefore not a claim that moderation is absent, but evidence that a favourable and common FD--REM moderation channel is not robustly supported in this selected panel. This shifts the substantive focus from financial depth alone toward the composition of finance and the energy structure through which remittance-supported activity is realised.
+
+The remainder of the paper develops the theoretical and empirical literature, presents the data and econometric design, reports the empirical results, discusses their relation to prior evidence, and concludes with policy implications and limitations.
+
+\section{Theoretical framework}
+
+\subsection{Remittances and environmental outcomes}
+
+The remittance--environment relationship can operate through competing scale, composition, and technology channels. A scale channel arises when remittances increase disposable income and relax liquidity constraints, thereby supporting electricity use, transport, housing, appliances, and other consumption categories with positive energy demand. Similar mechanisms may operate through small-business formation and construction. Evidence consistent with an emission-increasing channel has been reported for China, South Asia, and broader sets of remittance-receiving economies \citep{Ahmad2019,LiYang2023,Rani2023,Uche2022}.
+
+A different channel becomes possible when remittances improve access to cleaner capital goods, education, efficient housing, renewable-energy systems, or other investments with lower emission intensity. Studies using alternative environmental outcomes and samples have documented environmentally favourable remittance associations under some conditions \citep{Wang2021,Zafar2022,Huang2023,RahamanIslam2024,Umair2023}. The literature also contains neutral, nonlinear, and distribution-dependent evidence. \citet{UsmanJahanger2021} show substantial heterogeneity across quantiles, \citet{Biyase2024} document a nonlinear relationship, \citet{Dash2024} report asymmetric effects in South Asia, and \citet{Khatri2025} obtain a neutral relationship in a group of major remittance recipients. \citet{Wada2025} further shows that short- and long-run environmental relationships can differ. The implication is that a single unconditional coefficient on remittances is unlikely to capture all relevant mechanisms.
+
+\subsection{Financial development and the direction of the remittance channel}
+
+Financial development can affect emissions directly and can also change how remittance income is transformed into consumption and investment. The direct relationship is theoretically ambiguous. Financial deepening may raise emissions by reducing borrowing constraints for households and firms, increasing capital formation, vehicle ownership, construction, and production \citep{Acheampong2019,Zhao2021}. Conversely, deeper and more efficient financial systems can support technological upgrading, renewable-energy investment, and cleaner capital allocation \citep{Tamazian2009,Zaidi2019,Seraj2025}. Recent evidence also indicates that the finance--environment relationship can be asymmetric and sensitive to institutional and energy conditions rather than uniformly beneficial or harmful \citep{Oben2025}.
+
+The interaction with remittances therefore depends on the composition of financial intermediation. If financial institutions provide credible green products, low-carbon project finance, energy-efficiency loans, or channels that convert transfers into productive long-horizon investment, greater FD can reduce the marginal environmental pressure associated with remittance inflows. Such a channel depends on institutional, technological, and policy conditions that support a broader low-carbon transition rather than on financial depth alone \citep{Streimikiene2023}. If credit allocation remains concentrated in conventional consumption and carbon-intensive activity, deeper finance need not produce such a mitigating effect. This ambiguity is especially relevant for South Asian economies, where remittance intensity, banking depth, energy mixes, and institutional settings vary substantially across countries.
+
+\section{Related empirical literature and research gap}
+
+\subsection{Evidence on the remittance--finance interaction}
+
+The relatively small interaction literature does not provide a single uniform benchmark. \citet{Yang2021} find that the interaction between remittances and financial development reduces ecological footprints in BICS countries. Using a large global sample, \citet{Mazhar2022} report distribution-dependent direct and interactive effects, indicating that the environmental transmission of remittances can vary with financial development and other conditioning factors. \citet{Aljadani2023} find a negative and statistically significant FD--REM interaction for CO$_2$ emissions across quantiles among large remittance-receiving economies. Taken together, these studies support the proposition that financial systems can alter the environmental intensity of remittance-supported expenditure, while leaving the sign and strength of that mechanism context dependent.
+
+At the same time, the external validity of that benchmark is not automatic. Environmental indicators differ across studies; ecological footprints and CO$_2$ emissions capture related but non-identical dimensions of environmental pressure. Estimators also impose different assumptions on slope homogeneity, cross-sectional dependence, dynamics, and distributional effects. Moreover, South Asian evidence on remittances alone remains mixed \citep{NeogYadava2020,Islam2022,Rahman2023,Dash2024,Sadekin2025}. More recent finance--climate evidence outside South Asia likewise shows that the sign and form of financial-development effects can depend on asymmetry, energy composition, and country context \citep{Oben2025,Seraj2025}. These differences motivate a direct test of the interaction within an estimator framework designed for common shocks and heterogeneous macro-panel responses.
+
+\subsection{Research gap and empirical expectation}
+
+The empirical gap is therefore specific: existing work does not establish whether the remittance--finance moderation mechanism is stable in a five-country SAARC panel once common factors, heterogeneous slopes, small-$N$ uncertainty, alternative centering, dynamic adjustment, and outcome scaling are examined jointly. The sign of the interaction is left empirically open rather than imposed by theory. A negative coefficient would be consistent with a mitigating financial channel, whereas a positive coefficient would be consistent with an amplifying channel. An imprecise or unstable coefficient would indicate that the sample does not provide sufficiently robust evidence for either directional mechanism.
+
+The study consequently treats the interaction coefficient as the primary object of inference, but not in isolation. Country-specific coefficients, leave-one-country-out (LOO) estimates, marginal effects, small-$N$ sensitivity, and an alternative per-capita outcome are used to assess whether any apparent moderation pattern is sufficiently stable to support a substantive interpretation.
+
+\section{Data and methodology}\label{sec:methods}
+
+\subsection{Sample and variable construction}
+
+The analysis uses the five-country analytical panel underlying the study: Bangladesh, India, Maldives, Nepal, and Pakistan, observed annually from 1993 to 2023. The panel is balanced with $N=5$, $T=31$, and 155 country-year observations. Afghanistan, Bhutan, and Sri Lanka are not part of the estimation panel. The five-country sample is retained unchanged so that all reported estimates refer to the same historical analytical data vintage; accordingly, the scope of inference is limited to these five economies and is not presented as a current-data-availability screen over all SAARC members. Appendix Table~\ref{tab:A15_elig} separately audits coverage in the current public releases. Those releases contain coverage gaps of differing extent for Afghanistan, Bhutan, and Sri Lanka, but they also show a retrospective FD gap for Maldives in 1993--2003 even though the study-vintage analytical panel contains those observations. The archived study materials do not permit a defensible variable-by-variable reconstruction of the historical availability status for all three excluded economies. Current-release coverage therefore cannot be used as an ex-post rule for reconstructing the original sample, and the paper does not retroactively attribute the original exclusions to gaps observed only in the current releases. The audit is reported to document the present data environment and the exact missing years, not to redefine the estimation sample retrospectively.
+
+Table~\ref{tab:data} reports the exact measurements. The dependent variable is the natural logarithm of total fossil CO$_2$ emissions in million tonnes. The study-vintage CO$_2$ series is traced to IEA--EDGAR CO$_2$ v4, the fossil-CO$_2$ component of the Emissions Database for Global Atmospheric Research (EDGAR) Community GHG Database developed by the European Commission Joint Research Centre (JRC) in collaboration with the International Energy Agency (IEA), and is reconciled with the current EDGAR\_2025\_GHG release \citep{EDGAR2025}. The current official release contains minor retrospective revisions relative to the study-vintage extract; those differences are documented but do not replace the dependent variable used in the reported estimations. FD is domestic credit to the private sector as a percentage of gross domestic product (GDP), obtained from the World Bank World Development Indicators (WDI; indicator FS.AST.PRVT.GD.ZS). REM is personal remittances received as a percentage of GDP (WDI indicator BX.TRF.PWKR.DT.GD.ZS). Economic activity is measured by the natural logarithm of GDP per capita (GDPpc) in constant 2015 US dollars (NY.GDP.PCAP.KD) \citep{WorldBankWDI}. Primary energy consumption per capita (ENpc), measured in kWh, is obtained from Our World in Data and enters in logarithms \citep{Ritchie2023}. An alternative robustness outcome uses fossil CO$_2$ emissions per capita, combining the verified EDGAR numerator with World Bank population.
+
+CO$_2$ is used because the research question concerns the carbon-emission implications of remittance-supported economic activity and because fossil CO$_2$ has a transparent annual country-level source lineage over the study period. This choice is deliberately narrower than treating CO$_2$ as a complete measure of environmental quality. Ecological-footprint and load-capacity indicators incorporate broader resource-use and biocapacity dimensions, while composite climate- and environmental-performance indices aggregate multiple domains; studies using such outcomes can therefore answer related but non-identical questions \citep{Yang2021,Sadekin2025,Bekun2025,StreimikieneKyriakopoulos2025}. The present results should consequently be interpreted as evidence about fossil CO$_2$ emissions rather than environmental sustainability as a whole. The per-capita robustness outcome addresses cross-country population scale, but it does not convert CO$_2$ into a broader environmental indicator.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Data description and measurement}
+\label{tab:data}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Variable & Construct & Unit before transform & Transformation & Source / indicator \\
+\midrule
+$\ln CO_2$ & Total fossil CO$_2$ emissions & million tonnes & Natural log & IEA--EDGAR CO$_2$ v4; study-vintage extract reconciled to EDGAR\_2025\_GHG \\
+FD & Domestic credit to private sector & \% of GDP & Level & World Bank WDI, FS.AST.PRVT.GD.ZS \\
+REM & Personal remittances received & \% of GDP & Level & World Bank WDI, BX.TRF.PWKR.DT.GD.ZS \\
+$\ln GDPpc$ & GDP per capita & constant 2015 US\$ per person & Natural log & World Bank WDI, NY.GDP.PCAP.KD \\
+$\ln ENpc$ & Primary energy consumption per capita & kWh per person & Natural log & Our World in Data Energy dataset \\
+$\ln CO_{2,pc}$ & Fossil CO$_2$ emissions per capita (robustness) & tonnes per person & Natural log & IEA--EDGAR CO$_2$ / WDI population (SP.POP.TOTL) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} CO$_2$ source-family provenance was reconciled to the current official EDGAR release. The study-vintage extract is retained for the reported estimations because public historical series can be revised retrospectively. Official source portals: World Development Indicators (\url{https://data.worldbank.org/topic/world-development-indicators}), Our World in Data Energy (\url{https://ourworldindata.org/energy}), and EDGAR (\url{https://edgar.jrc.ec.europa.eu/dataset_ghg2025}).
+\end{minipage}
+\end{table}
+
+\subsection{Interaction specification and centering}
+
+The empirical question is whether the association between REM and CO$_2$ emissions varies with FD. Grand-mean centering is defined as
+\[
+FD^c_{it}=FD_{it}-\bar{FD},
+\qquad
+REM^c_{it}=REM_{it}-\bar{REM},
+\]
+and the moderation term is $FD^c_{it}\times REM^c_{it}$. A compact representation of the coefficients of interest is
+\begin{equation}
+\ln CO_{2,it} =
+\alpha_i+\beta_{1i}FD^c_{it}+\beta_{2i}REM^c_{it}
++\beta_{3i}(FD^c_{it}\times REM^c_{it})
++\beta_{4i}\ln GDPpc_{it}+\beta_{5i}\ln ENpc_{it}+u_{it},
+\label{eq:main}
+\end{equation}
+where $i$ indexes countries and $t$ indexes years. Equation~\eqref{eq:main} defines the substantive parameters; the estimator-specific treatment of common factors and time effects is described below. The interaction coefficient $\beta_{3i}$ measures how the marginal association of REM changes with FD within a country-specific equation. A negative coefficient is consistent with a mitigating financial channel, whereas a positive coefficient is consistent with an amplifying channel. Statistical insignificance is not interpreted as proof that moderation is absent, but as insufficient evidence for a directional moderation effect in the sample.
+
+Centering is used because raw multiplicative terms can create non-essential multicollinearity with their component variables. The variance inflation factor (VIF) for the raw interaction is 14.549, whereas the VIF is 2.916 for the grand-mean-centered interaction and 2.210 for the within-country-centered interaction. These diagnostics are reported in Appendix Table~\ref{tab:A1_vif} and Appendix Figure~\ref{fig:A2_vif}. Centering therefore improves interpretation of the lower-order terms without changing the underlying moderation question. A within-country robustness specification additionally defines $FD^{wc}_{it}=FD_{it}-\bar{FD}_i$, $REM^{wc}_{it}=REM_{it}-\bar{REM}_i$, and their product.
+
+\subsection{Cross-sectional dependence and order of integration}
+
+Because the economies are exposed to common regional and global shocks, the empirical design first evaluates cross-sectional dependence. The Breusch--Pagan Lagrange multiplier (BP--LM) statistic \citep{BreuschPagan1980} is reported for the observed series (Appendix Table~\ref{tab:A2_cd}). The strong rejection of cross-sectional independence motivates second-generation panel procedures.
+
+Order-of-integration diagnostics use the cross-sectionally augmented Im--Pesaran--Shin (CIPS) framework of \citet{Pesaran2007}. Cross-sectionally augmented Dickey--Fuller (CADF) regressions are evaluated for lag candidates $p=0,1,2$. To avoid comparing information criteria over different effective samples, lag selection is based on a common effective sample and the Bayesian information criterion (BIC). After selection, the CIPS statistic is evaluated on the largest usable sample at the chosen lag. Level regressions include an intercept and trend; first-difference regressions include an intercept. For the lag-zero branch, significance classifications use the published Pesaran critical-value convention rather than imputed asymptotic $p$-values. With $N=5$, the resulting classifications are treated as diagnostics rather than as high-powered unit-root decisions. The primary classifications and lag-sensitivity calculations are reported in Appendix Tables~\ref{tab:A3_cips} and \ref{tab:A4_cips_sens}.
+
+\subsection{Primary and comparison estimators}
+
+The primary estimator is the Common Correlated Effects Mean Group (CCE-MG) estimator \citep{Pesaran2006}. Let $\mathbf{x}_{it}$ collect the centered FD and REM terms, their interaction, $\ln GDPpc$, and $\ln ENpc$, and let $\bar{\mathbf{z}}_t$ denote the contemporaneous cross-sectional averages used to proxy common factors. The country-specific CCE equation can be written as
+\begin{equation}
+\ln CO_{2,it}
+=
+\alpha_i+\boldsymbol{\beta}_i^{\prime}\mathbf{x}_{it}
++\boldsymbol{\gamma}_i^{\prime}\bar{\mathbf{z}}_t+e_{it},
+\label{eq:cce}
+\end{equation}
+with the mean-group coefficient obtained by averaging the country-specific slope estimates,
+\[
+\widehat{\boldsymbol{\beta}}_{MG}
+=
+\frac{1}{N}\sum_{i=1}^{N}\widehat{\boldsymbol{\beta}}_i.
+\]
+Equation~\eqref{eq:cce} therefore permits heterogeneous slopes while using cross-sectional averages to absorb unobserved common components.
+
+Two comparison specifications are estimated. First, pooled common correlated effects (pooled CCE) retain the cross-sectional augmentation but impose common slope coefficients. Second, a two-way fixed-effects model with Driscoll--Kraay covariance estimation (FE-DK) includes country and year effects and uses standard errors robust to broad forms of spatial and serial dependence \citep{DriscollKraay1998}. Thus, explicit time fixed effects belong to the FE-DK comparison model, whereas the primary CCE specifications address common shocks through cross-sectional augmentation. The primary FE-DK lag truncation is two. With annual data and $T=31$, this choice allows short-memory serial dependence without imposing a comparatively long bandwidth on a limited time dimension; lags one and three are reported as sensitivity checks in Appendix Table~\ref{tab:A7_fedk}. Post-estimation cross-sectional-dependence diagnostics are reported in Appendix Table~\ref{tab:A5_resid}; a non-rejection is interpreted only as an absence of statistically detectable remaining residual dependence under the reported test.
+
+Given the very small cross-sectional dimension, the CCE-MG result is supplemented by country-specific coefficient reporting, LOO re-estimation, and a $t(N-1)=t_4$ sensitivity calculation. The $t_4$ calculation is not treated as a replacement for the estimator's native inference; it is a conservative sensitivity device that makes the dependence of inference on $N=5$ explicit.
+
+\subsection{Dynamic robustness and cointegration evidence}
+
+Dynamic robustness is examined with a Cross-Sectionally Augmented Autoregressive Distributed Lag (CS-ARDL) model following the common-factor logic of \citet{ChudikPesaran2015}. The specification includes one lag of $\ln CO_2$ and contemporaneous $FD^c$, $REM^c$, their interaction, $\ln GDPpc$, and $\ln ENpc$. Cross-sectional averages of the dependent variable and all regressors are included. A cross-sectional-average lag of one is the primary specification and a lag of two is the reported sensitivity check. A third lag is examined only as a feasibility diagnostic and is not used for substantive inference, reflecting the limited time dimension.
+
+Before giving substantive weight to long-run CS-ARDL coefficients, the study evaluates panel cointegration with the bootstrap error-correction tests of \citet{Westerlund2007}. Because $\ln GDPpc$ is classified as $I(0)$ in the primary CIPS diagnostics, the cointegration set focuses on $\ln CO_2$, $FD^c$, $REM^c$, the centered interaction, and $\ln ENpc$. The test includes a constant but no deterministic trend, searches lags 0--2 using BIC, uses zero leads, and employs 1,999 bootstrap replications. A conservative interpretation rule is adopted: strong long-run support requires evidence from both the group and panel statistic families. If only one family supports cointegration, long-run CS-ARDL estimates are treated as sensitivity evidence rather than as an established equilibrium relation.
+
+The Augmented Mean Group (AMG) estimator is added as a second heterogeneous-panel robustness method \citep{EberhardtBond2009,EberhardtTeal2010}. AMG is not used to replace CCE-MG; it provides a complementary check on whether the main interpretation depends on the common-correlated-effects structure. Because AMG also averages country-specific slopes, its inference is subject to the same basic small-$N$ caution when only five cross-sectional units are available; an isolated AMG significance result is therefore treated as estimator-specific sensitivity evidence rather than as inherently stronger confirmation.
+
+\subsection{Outcome, centering, and marginal-effect robustness}
+
+Three further checks address interpretation. First, the model is re-estimated using $\ln CO_{2,pc}$ to reduce sensitivity to country size. Second, the grand-mean-centered interaction is replaced by the within-country-centered interaction. Third, marginal effects are calculated from the CCE-MG coefficients:
+
+\begin{equation}
+\frac{\partial \ln CO_2}{\partial REM}
+=\beta_2+\beta_3 FD^c,
+\qquad
+\frac{\partial \ln CO_2}{\partial FD}
+=\beta_1+\beta_3 REM^c.
+\label{eq:marginal}
+\end{equation}
+
+The marginal effects in Equation~\eqref{eq:marginal} are evaluated at the 10th, 25th, 50th, 75th, and 90th percentiles of the conditioning variable. Delta-method standard errors and normal 95\% confidence intervals (CIs) are reported, together with $t_4$ sensitivity intervals. When the interaction itself is not robustly significant, these profiles are interpreted illustratively rather than as confirmed evidence of a moderation gradient.
+
+\section{Empirical results}
+
+\subsection{Descriptive evidence, multicollinearity, and integration diagnostics}
+
+Table~\ref{tab:descriptive} summarises the study-vintage analytical panel, while Appendix Figure~\ref{fig:A1_core} displays the country-level evolution of FD, REM, $\ln CO_2$, and $\ln ENpc$. The sample is visibly heterogeneous: Nepal exhibits a pronounced increase in financial depth and remittance intensity, Maldives shows substantial variation in financial development, and the levels and trends of emissions and energy use differ markedly across countries. These patterns support an estimator strategy that does not impose complete slope homogeneity.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Descriptive statistics for the study-vintage analytical panel}
+\label{tab:descriptive}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Variable & Mean & Median & Std. dev. & Min & Max & Skewness \\
+\midrule
+$\ln CO_2$ & 3.5210 & 3.9383 & 2.6849 & -2.0644 & 8.0112 & -0.0660 \\
+FD & 32.9858 & 28.2150 & 17.0354 & 11.2812 & 103.5262 & 1.5219 \\
+REM & 5.8087 & 3.2573 & 6.9819 & 0.0773 & 27.6261 & 1.8073 \\
+FD $\times$ REM (centered) & 75.7995 & 21.0926 & 224.4155 & -125.9226 & 1191.9460 & 3.4122 \\
+$\ln GDPpc$ & 7.2978 & 7.0153 & 0.9310 & 6.1051 & 9.3448 & 0.9986 \\
+$\ln ENpc$ & 7.9242 & 8.0876 & 1.0306 & 5.4765 & 9.9656 & -0.3296 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The panel contains 155 country-year observations (five countries over 1993--2023). FD and REM are percentages of GDP; logged variables are defined in Table~\ref{tab:data}.
+\end{minipage}
+\end{table}
+
+The VIF diagnostics show why the centered interaction is preferred as the principal parameterisation. The raw interaction VIF is 14.549, compared with 2.916 for the grand-mean-centered interaction and 2.210 for the within-country-centered interaction (Appendix Table~\ref{tab:A1_vif}; Appendix Figure~\ref{fig:A2_vif}). The reduction is interpreted as a decrease in non-essential product-term multicollinearity rather than as the removal of all regressor correlation.
+
+Cross-sectional independence is strongly rejected for each observed series (Appendix Table~\ref{tab:A2_cd}). The CIPS diagnostics select lag zero by BIC for the primary classification of each variable. $\ln GDPpc$ is classified as $I(0)$, whereas $\ln CO_2$, FD, REM, the centered interaction, and $\ln ENpc$ are classified as $I(1)$ (Appendix Table~\ref{tab:A3_cips}). The complete lag comparison is reported in Appendix Table~\ref{tab:A4_cips_sens}. Given the small $N$, these classifications are used to organise the subsequent estimators and cointegration check rather than as stand-alone evidence.
+
+\subsection{Main panel estimates}
+
+Table~\ref{tab:main} reports the principal estimates. The primary CCE-MG interaction coefficient is approximately zero and statistically insignificant ($-7.67\times10^{-5}$, $p=0.952$). The pooled CCE interaction is also negative and insignificant ($p=0.839$), while FE-DK yields a small positive coefficient that is likewise insignificant ($p=0.151$). The three main estimators therefore do not provide cross-estimator evidence for a stable directional moderation effect.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Main panel estimates}
+\label{tab:main}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+Model & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+CCE-MG & FD (centered) & 0.0067 & 0.0045 & 0.1391 &  \\
+CCE-MG & REM (centered) & 0.0538 & 0.0456 & 0.2379 &  \\
+CCE-MG & FD $\times$ REM & -7.67$\times 10^{-5}$ & 0.0013 & 0.9520 &  \\
+CCE-MG & $\ln GDPpc$ & 0.4433 & 0.3057 & 0.1470 &  \\
+CCE-MG & $\ln ENpc$ & 0.6813 & 0.1134 & $<0.001$ & *** \\
+Pooled CCE & FD (centered) & -0.0021 & 0.0059 & 0.7186 &  \\
+Pooled CCE & REM (centered) & 0.0115 & 0.0250 & 0.6452 &  \\
+Pooled CCE & FD $\times$ REM & -0.0002 & 0.0008 & 0.8393 &  \\
+Pooled CCE & $\ln GDPpc$ & 0.0834 & 0.3658 & 0.8196 &  \\
+Pooled CCE & $\ln ENpc$ & 0.7804 & 0.1624 & $<0.001$ & *** \\
+FE-DK & FD (centered) & 0.0012 & 0.0009 & 0.1822 &  \\
+FE-DK & REM (centered) & -0.0130 & 0.0036 & 0.0004 & *** \\
+FE-DK & FD $\times$ REM & 0.0002 & 0.0001 & 0.1510 &  \\
+FE-DK & $\ln GDPpc$ & -0.2439 & 0.0530 & $<0.001$ & *** \\
+FE-DK & $\ln ENpc$ & 0.9205 & 0.0291 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} CCE-MG is the primary estimator. Pooled CCE and two-way fixed effects with Driscoll--Kraay standard errors (FE-DK; lag truncation 2) are comparison specifications. Significance: *** $p<0.01$, ** $p<0.05$, * $p<0.10$.
+\end{minipage}
+\end{table}
+
+Figure~\ref{fig:maincoef} visualises the coefficient estimates and 95\% intervals across the three main estimators. The interaction estimates cluster near zero, whereas the direct coefficients on REM and $\ln GDPpc$ vary more clearly across estimators. FD is insignificant in each of the three main specifications. REM is positive but insignificant under both CCE estimators and negative under FE-DK ($p=0.0004$). This divergence cautions against a single unconditional interpretation of the direct remittance coefficient.
+
+Energy use is the most stable result. The coefficient on $\ln ENpc$ is positive and highly significant in CCE-MG, pooled CCE, and FE-DK. This pattern is also visible in the descriptive country panels shown in Appendix Figure~\ref{fig:A4_energy}, although that figure is purely associational and is not used for causal inference.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_main_coefficients.png}
+\caption{Coefficient comparison across the main estimators. Points are coefficient estimates and bars are 95\% intervals.}
+\label{fig:maincoef}
+\end{figure}
+
+Residual diagnostics reinforce the use of CCE-MG as the primary specification without implying that dependence is mechanically ``eliminated.'' The Pesaran cross-sectional-dependence (CD) test does not reject remaining residual cross-sectional dependence for CCE-MG ($p=0.370$), whereas FE-DK and pooled CCE retain statistically detectable residual dependence (Appendix Table~\ref{tab:A5_resid}). The model-specific effective sample sizes and available fit statistics are reported in Appendix Table~\ref{tab:A14_fit}; the fit measures are not compared mechanically across estimator classes.
+
+\subsection{Dynamic robustness and cointegration}
+
+Table~\ref{tab:dynamic} reports the primary CS-ARDL specification and AMG estimates. In the CS-ARDL model with one lag of the cross-sectional averages, the interaction is insignificant in both the short run ($p=0.415$) and long run ($p=0.571$). With two lags of the cross-sectional averages, the corresponding interaction $p$-values are 0.892 and 0.720 (Appendix Table~\ref{tab:A8_csardl}). The direct REM coefficient is significant in the short run under the primary CS-ARDL specification but not under the two-lag sensitivity, illustrating dynamic-specification sensitivity. The energy coefficient remains positive and strongly significant throughout.
+
+AMG produces a positive and significant FD coefficient ($p=0.0001$), whereas the CCE-MG FD coefficient in the main model is insignificant. The AMG interaction is close to zero and insignificant ($p=0.938$). The appropriate conclusion is therefore not that FD is uniformly irrelevant, but that its direct inference is estimator-dependent while the interaction lacks stable support.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Dynamic and heterogeneous-panel robustness estimates}
+\label{tab:dynamic}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Model & Component & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+CS-ARDL & Short run & $\ln CO_{2,t-1}$ & 0.1816 & 0.0679 & 0.0075 & *** \\
+CS-ARDL & Short run & FD (centered) & 0.0252 & 0.0153 & 0.0992 & * \\
+CS-ARDL & Short run & REM (centered) & 0.0167 & 0.0081 & 0.0385 & ** \\
+CS-ARDL & Short run & FD $\times$ REM & 0.0029 & 0.0035 & 0.4147 &  \\
+CS-ARDL & Short run & $\ln GDPpc$ & 0.4433 & 0.3639 & 0.2231 &  \\
+CS-ARDL & Short run & $\ln ENpc$ & 0.6275 & 0.1198 & $<0.001$ & *** \\
+CS-ARDL & Adjustment & Adjustment & -0.8184 & 0.0759 & $<0.001$ & *** \\
+CS-ARDL & Long run & FD (centered) & 0.0293 & 0.0180 & 0.1033 &  \\
+CS-ARDL & Long run & REM (centered) & 0.0206 & 0.0107 & 0.0543 & * \\
+CS-ARDL & Long run & FD $\times$ REM & 0.0025 & 0.0044 & 0.5714 &  \\
+CS-ARDL & Long run & $\ln GDPpc$ & 0.5652 & 0.4748 & 0.2339 &  \\
+CS-ARDL & Long run & $\ln ENpc$ & 0.7405 & 0.1001 & $<0.001$ & *** \\
+AMG & Mean group & FD (centered) & 0.0073 & 0.0019 & 0.0001 & *** \\
+AMG & Mean group & REM (centered) & 0.0657 & 0.0497 & 0.1866 &  \\
+AMG & Mean group & FD $\times$ REM & 0.0001 & 0.0007 & 0.9375 &  \\
+AMG & Mean group & $\ln GDPpc$ & 0.3835 & 0.3191 & 0.2295 &  \\
+AMG & Mean group & $\ln ENpc$ & 0.6528 & 0.1016 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The CS-ARDL column reports the primary specification with one lag of the dependent variable and one lag of the cross-sectional averages. AMG is an additional heterogeneous-panel robustness estimator. Long-run CS-ARDL coefficients are interpreted cautiously because the bootstrap Westerlund evidence is only partial (Table~\ref{tab:westerlund}).
+\end{minipage}
+\end{table}
+
+The Westerlund bootstrap test provides only partial evidence of cointegration. $G_a$ rejects the null at the 5\% level ($p=0.0195$), but $G_t$, $P_t$, and $P_a$ do not. Because the group and panel statistic families do not jointly support cointegration, the long-run CS-ARDL coefficients are treated as sensitivity evidence rather than as an established equilibrium relationship.
+
+The CS-ARDL adjustment estimate is also large in absolute value ($-0.8184$). Conditional on the fitted model, this coefficient is consistent with rapid annual reversion after a deviation from the estimated long-run relation. It is not interpreted literally as a structural speed of environmental adjustment. Dynamic specifications with a lagged dependent variable can exhibit finite-$T$ bias when the time dimension is limited \citep{Nickell1981}, and the present panel has only 31 annual observations per country. Together with the partial Westerlund evidence, this consideration is an additional reason to treat the CS-ARDL long-run and adjustment estimates as sensitivity results rather than as precise structural parameters.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Bootstrap Westerlund panel cointegration results}
+\label{tab:westerlund}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Statistic & Family & Statistic value & Bootstrap $p$ & Sig. \\
+\midrule
+G\_t & Group & -2.7451 & 0.2265 &  \\
+G\_a & Group & -13.2744 & 0.0195 & ** \\
+P\_t & Panel & -4.7180 & 0.4710 &  \\
+P\_a & Panel & -6.5144 & 0.5735 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The test includes a constant and no trend, uses up to two lags selected by BIC, zero leads, and 1,999 bootstrap replications. Only $G_a$ rejects at the 5\% level; group and panel families do not jointly support cointegration, so the evidence is classified as partial.
+\end{minipage}
+\end{table}
+
+\subsection{\texorpdfstring{Small-$N$}{Small-N}, country heterogeneity, and outcome robustness}
+
+The small-$N$ sensitivity analysis leaves the primary interpretation unchanged. For the CCE-MG interaction, the $t_4$ sensitivity $p$-value is 0.955 and the corresponding interval includes zero by a wide margin (Appendix Table~\ref{tab:A9_smallN}). By contrast, the positive energy coefficient remains significant under the same conservative sensitivity calculation.
+
+Country-specific point estimates show substantial heterogeneity in the interaction: the coefficient is negative for Bangladesh, Nepal, and Pakistan, but positive for India and Maldives (Appendix Table~\ref{tab:A10_country}; Appendix Figure~\ref{fig:A3_country}). These are point estimates and are not interpreted as country-level significance tests. The LOO exercise leads to the same caution. Omitting different countries changes the interaction sign, and none of the LOO estimates is significant at the 5\% level (Appendix Table~\ref{tab:A11_loo}; Figure~\ref{fig:loo}). The pattern indicates sensitivity in direction but not evidence of a stable moderating effect.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_loo_interaction.png}
+\caption{Leave-one-country-out CCE-MG interaction sensitivity. Bars are 95\% intervals.}
+\label{fig:loo}
+\end{figure}
+
+The within-country-centered interaction is also insignificant under CCE-MG ($p=0.954$) and does not reach the 5\% level under FE-DK ($p=0.053$), as shown in Appendix Table~\ref{tab:A6_within}. FE-DK covariance sensitivity across lag truncations 1--3 does not alter the qualitative interaction inference (Appendix Table~\ref{tab:A7_fedk}).
+
+Table~\ref{tab:altco2} reports the alternative CO$_2$-per-capita outcome, which provides the most important qualification to the otherwise consistent interaction results. Under CCE-MG and pooled CCE, the interaction remains essentially zero and insignificant ($p=0.960$ and $p=0.882$, respectively). FE-DK, however, produces a small positive interaction significant at the 5\% level ($p=0.0388$). The per-capita exercise therefore does not justify the statement that every robustness check rejects moderation; instead, it shows that one comparison estimator produces a different result while the two CCE specifications do not.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Alternative outcome robustness using CO$_2$ emissions per capita}
+\label{tab:altco2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+Model & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+CCE-MG & FD (centered) & 0.0077 & 0.0033 & 0.0206 & ** \\
+CCE-MG & REM (centered) & 0.0430 & 0.0371 & 0.2475 &  \\
+CCE-MG & FD $\times$ REM & 5.17$\times 10^{-5}$ & 0.0010 & 0.9595 &  \\
+CCE-MG & $\ln GDPpc$ & 0.5309 & 0.3793 & 0.1616 &  \\
+CCE-MG & $\ln ENpc$ & 0.7202 & 0.1442 & $<0.001$ & *** \\
+Pooled CCE & FD (centered) & -0.0001 & 0.0051 & 0.9769 &  \\
+Pooled CCE & REM (centered) & 0.0076 & 0.0208 & 0.7135 &  \\
+Pooled CCE & FD $\times$ REM & 9.95$\times 10^{-5}$ & 0.0007 & 0.8824 &  \\
+Pooled CCE & $\ln GDPpc$ & 0.1785 & 0.3225 & 0.5799 &  \\
+Pooled CCE & $\ln ENpc$ & 0.8393 & 0.1295 & $<0.001$ & *** \\
+FE-DK & FD (centered) & 0.0018 & 0.0007 & 0.0079 & *** \\
+FE-DK & REM (centered) & -0.0056 & 0.0038 & 0.1394 &  \\
+FE-DK & FD $\times$ REM & 0.0002 & 0.0001 & 0.0388 & ** \\
+FE-DK & $\ln GDPpc$ & 0.1561 & 0.0391 & 0.0001 & *** \\
+FE-DK & $\ln ENpc$ & 0.9060 & 0.0318 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The per-capita outcome addresses cross-country scale differences. The interaction is insignificant under both CCE estimators but positive and significant under FE-DK; the robustness evidence therefore remains estimator-dependent rather than uniformly supportive of moderation.
+\end{minipage}
+\end{table}
+
+\subsection{Marginal effects}
+
+The marginal-effect profiles are reported in Appendix Tables~\ref{tab:A12_mrem} and \ref{tab:A13_mfd}. The estimated marginal effect of REM changes only modestly across FD quantiles because the interaction coefficient is close to zero. At the 10th percentile of centered FD, the normal delta-method interval narrowly excludes zero ($p=0.044$), but the small-$N$ $t_4$ sensitivity does not ($p=0.115$). At all other reported FD quantiles, the REM marginal effect is insignificant under both conventions. The marginal effect of FD across REM quantiles is insignificant throughout, and all $t_4$ intervals include zero.
+
+Appendix Figure~\ref{fig:A5_marginal} therefore serves as an illustrative uncertainty profile rather than evidence of a statistically supported moderation gradient. This distinction is important because a visually smooth marginal-effect curve can otherwise encourage stronger interpretation than the underlying interaction estimate warrants.
+
+\section{Discussion}
+
+The central result is not a statistically supported environmental benefit from the FD--remittance interaction, but the instability of that interaction once heterogeneity, common shocks, estimator choice, small-$N$ uncertainty, and outcome scaling are examined together. This differs from the mitigating interaction reported by \citet{Yang2021} and \citet{Aljadani2023}, and from the distribution-dependent interaction evidence reported by \citet{Mazhar2022}. Several features can plausibly contribute to the difference without implying that either set of results is universally applicable. The present study uses a small selected SAARC sample, total fossil carbon dioxide (CO$_2$) emissions as the primary environmental outcome, a study period extending through 2023, and CCE-MG as the principal estimator. Earlier interaction studies use different country groups, ecological-footprint or quantile outcomes, and alternative estimators. The comparison therefore points to context and model dependence rather than to a simple contradiction that can be resolved by one preferred sign.
+
+The direct REM coefficient also illustrates why the interaction should be interpreted cautiously. REM is insignificant under both CCE specifications, negative under FE-DK, and positive in the primary short-run CS-ARDL equation. This pattern is compatible with a literature in which remittances can support both energy-intensive consumption and lower-carbon investment, with the observed sign depending on horizon, sample composition, and estimator \citep{Ahmad2019,Rani2023,Wang2021,Zafar2022,Dash2024}. It also resembles the broader evidence that remittance effects can be neutral, asymmetric, or nonlinear rather than structurally constant \citep{UsmanJahanger2021,Biyase2024,Khatri2025,Wada2025}.
+
+The FD coefficient is similarly estimator-dependent. The primary CCE-MG and FE-DK estimates do not show a significant direct FD association, while AMG produces a positive significant coefficient and the per-capita outcome generates significant FD estimates under CCE-MG and FE-DK. With only five countries, the smaller AMG standard error is not treated as evidence that AMG supersedes CCE-MG; both are mean-group procedures whose inference is intrinsically sensitive to the small cross-sectional dimension. The AMG result is therefore reported as an estimator-specific contrast. These differences reinforce a conceptual point in the finance--environment literature: the existence of deeper finance is not equivalent to the environmental composition of finance. Credit expansion can support cleaner capital allocation, but it can also facilitate conventional consumption and production \citep{Tamazian2009,Acheampong2019,Zaidi2019,Zhao2021}. The present results cannot identify which lending categories or institutional mechanisms dominate because FD is measured as aggregate domestic credit to the private sector, not as green finance.
+
+Energy consumption is the only explanatory variable whose positive association is consistently strong across the main estimator set and the major robustness exercises. That regularity is economically plausible in fossil-fuel-dependent systems, but it should still be read as an association rather than a causal estimate. The descriptive country plots in Appendix Figure~\ref{fig:A4_energy} visually reinforce the co-movement between energy use and emissions, yet both variables trend over time and are jointly affected by economic development and common shocks. The multivariate panel estimates, rather than the bivariate figure, provide the appropriate inferential basis.
+
+Finally, the small cross-sectional dimension is substantively relevant rather than merely technical. Country-specific interaction estimates differ in sign, and LOO results change direction depending on which economy is omitted. This makes a uniform SAARC-wide moderation narrative difficult to defend. The implication is not that financial systems cannot shape the environmental use of remittances, but that the present five-country macro panel does not reveal a stable common interaction coefficient. More disaggregated evidence on the destination of remittance-financed expenditure, credit allocation, and green financial products would be needed to identify the underlying mechanism directly.
+
+\section{Conclusion and policy implications}
+
+Taken together, the evidence is insufficient to support a common directional moderation effect of financial development on the remittance--CO$_2$ relationship in the five-country panel. Most specifications place the interaction close to zero, while the per-capita FE-DK result shows that estimator-specific departures are possible. The most persistent empirical pattern is instead the positive association between energy use and emissions, whereas the separate FD and REM coefficients are more sensitive to estimator and outcome choice. The conclusion is therefore deliberately limited to the selected sample and the reported specifications.
+
+The policy implication is about allocation rather than financial depth alone. If policymakers want remittance-supported spending and investment to contribute to lower-carbon development, that outcome likely requires explicit instruments that connect remittance channels with clean-energy and efficiency investments. Examples include transparent green lending standards, remittance-linked savings products for renewable-energy or housing-efficiency upgrades, and credit designs that reduce financing costs for verified low-carbon investments. These are policy directions suggested by the lack of robust evidence for an automatic moderating effect; they are not mechanisms directly estimated in the present macro panel.
+
+The consistency of the positive energy-emissions association also places energy policy at the centre of the environmental response. Improvements in grid efficiency, renewable generation, building and appliance efficiency, and the carbon intensity of industrial energy use are likely to matter regardless of whether remittances and financial depth interact statistically. Because country-specific estimates are heterogeneous, national implementation should reflect differences in remittance dependence, banking structure, energy mix, and institutional capacity rather than relying on a single regional policy template.
+
+\section{Limitations and directions for future research}
+
+Several limitations bound the interpretation of the results. First, $N=5$ limits the power and precision of mean-group inference even though the time dimension is reasonably long; the study therefore reports small-$N$ sensitivity, country-specific coefficients, and LOO estimates rather than presenting the mean-group result as definitive. Second, the sample is the five-country study-vintage analytical panel and does not represent all SAARC members. Appendix Table~\ref{tab:A15_elig} shows that current public-source coverage does not mechanically reproduce the historical study-vintage sample because public series have changed over time. Third, FD is measured by aggregate domestic credit to the private sector. This captures financial depth but not the environmental composition of credit, green finance, or the terms on which remittance-receiving households access formal finance.
+
+Fourth, the estimates are associational. The econometric design addresses cross-sectional dependence, heterogeneity, dynamic adjustment, and several forms of sensitivity, but it does not provide an external instrument or quasi-experimental source of variation that would identify causal effects of REM, FD, or their interaction. The relatively short time dimension also limits how literally the large CS-ARDL adjustment coefficient can be read, particularly in a dynamic specification containing a lagged dependent variable. Fifth, the principal interaction is linear. Thresholds, asymmetries, regime dependence, structural breaks, and distributional heterogeneity may still exist even when the average linear interaction is weak.
+
+Future work can therefore proceed in three directions. One is measurement: combining remittance data with green-credit indicators, loan-purpose information, financial inclusion, renewable-energy finance, or household expenditure categories. A second is identification: exploiting policy changes, payment-system reforms, or external remittance shocks where credible instruments or natural experiments are available. A third is functional form: larger panels could examine nonlinear, quantile, threshold, asymmetric, or structural-break-sensitive interaction structures while retaining explicit controls for common factors and cross-country heterogeneity.
+
+\section*{Declarations}
+
+\textbf{Funding.} This study received no external financial support.
+
+\textbf{Competing interests.} The authors declare no competing interests.
+
+\textbf{Ethics approval.} The study uses country-level secondary macroeconomic data and does not involve human participants, personal data, or animal subjects; ethics committee approval was therefore not required.
+
+\textbf{Consent to participate and consent for publication.} Not applicable.
+
+\textbf{Data availability.} The study uses publicly available source series from the World Bank World Development Indicators, Our World in Data, and the IEA--EDGAR CO$_2$ database. Because public historical series can be revised, the study-vintage analytical dataset used for the reported results is retained as the replication target and is available from the corresponding author upon reasonable request.
+
+\textbf{Code availability.} The analysis code used to reproduce the reported tables, figures, and diagnostics is available from the corresponding author upon reasonable request.
+
+\textbf{Author contributions.} Both authors contributed to the conception and design of the study, methodology, empirical analysis, interpretation of the results, and preparation and revision of the manuscript. Both authors read and approved the final manuscript.
+
+\textbf{Use of generative AI.} Generative AI tools were used for language editing, editorial organization, and consistency checks. The authors independently verified the data processing, econometric estimations, reported results, citations, and scientific conclusions, and take full responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\small
+\bibitem[Acheampong(2019)]{Acheampong2019} Acheampong, A. O. (2019). Modelling for insight: Does financial development improve environmental quality? Energy Economics, 83, 156--179. \url{https://doi.org/10.1016/j.eneco.2019.06.025}
+
+\bibitem[Ahmad et al.(2019)]{Ahmad2019} Ahmad, M., Ul Haq, Z., Khan, Z., Khattak, S. I., Ur Rahman, Z., \& Khan, S. (2019). Does the inflow of remittances cause environmental degradation? Empirical evidence from China. Economic Research-Ekonomska Istraživanja, 32(1), 2099--2121. \url{https://doi.org/10.1080/1331677X.2019.1642783}
+
+\bibitem[Aljadani et al.(2023)]{Aljadani2023} Aljadani, A., Toumi, H., \& Hsini, M. (2023). Exploring the interactive effects of environmental quality and financial development in top ten remittance-receiving countries: Do technological effect matter? Environmental Science and Pollution Research, 30(19), 56930--56945. \url{https://doi.org/10.1007/s11356-023-26256-2}
+
+\bibitem[Biyase et al.(2024)]{Biyase2024} Biyase, M., Kirsten, F., Mbatha, S., \& Ataro, B. (2024). Remittance and carbon dioxide emissions in the Southern African Customs Union region: Is there a modified environmental Kuznets curve? Sustainable Futures, 8, 100315. \url{https://doi.org/10.1016/j.sftr.2024.100315}
+
+\bibitem[Bekun et al.(2025)]{Bekun2025} Bekun, F. V., Uzuner, G., Meo, M. S., \& Yadav, A. (2025). Another look at energy consumption and environmental sustainability target through the lens of the load capacity factor: Accessing evidence from MINT economies. Natural Resources Forum, 49(3), 2349--2366. \url{https://doi.org/10.1111/1477-8947.12481}
+
+\bibitem[Breusch and Pagan(1980)]{BreuschPagan1980} Breusch, T. S., \& Pagan, A. R. (1980). The Lagrange multiplier test and its applications to model specification in econometrics. The Review of Economic Studies, 47(1), 239--253. \url{https://doi.org/10.2307/2297111}
+
+\bibitem[Chudik and Pesaran(2015)]{ChudikPesaran2015} Chudik, A., \& Pesaran, M. H. (2015). Common correlated effects estimation of heterogeneous dynamic panel data models with weakly exogenous regressors. Journal of Econometrics, 188(2), 393--420. \url{https://doi.org/10.1016/j.jeconom.2015.03.007}
+
+\bibitem[Dash et al.(2024)]{Dash2024} Dash, R. K., Gupta, D. J., \& Singh, N. (2024). Remittances and environment quality: Asymmetric evidence from South Asia. Research in Globalization, 8, 100182. \url{https://doi.org/10.1016/j.resglo.2023.100182}
+
+\bibitem[Driscoll and Kraay(1998)]{DriscollKraay1998} Driscoll, J. C., \& Kraay, A. C. (1998). Consistent covariance matrix estimation with spatially dependent panel data. The Review of Economics and Statistics, 80(4), 549--560. \url{https://doi.org/10.1162/003465398557825}
+
+\bibitem[Eberhardt and Bond(2009)]{EberhardtBond2009} Eberhardt, M., \& Bond, S. (2009). Cross-section dependence in nonstationary panel models: A novel estimator (MPRA Paper No. 17692). Munich Personal RePEc Archive. \url{https://mpra.ub.uni-muenchen.de/17692/}
+
+\bibitem[Eberhardt and Teal(2010)]{EberhardtTeal2010} Eberhardt, M., \& Teal, F. (2010). Productivity analysis in global manufacturing production (Discussion Paper No. 515). University of Oxford, Department of Economics. \url{https://ora.ox.ac.uk/objects/uuid:f9d91b40-d8b7-402d-95eb-75a9cbdcd000}
+
+
+\bibitem[European Commission JRC and IEA(2025)]{EDGAR2025} European Commission, Joint Research Centre (JRC), \& International Energy Agency (IEA). (2025). EDGAR (Emissions Database for Global Atmospheric Research) Community GHG Database, version EDGAR\_2025\_GHG [dataset], comprising IEA--EDGAR CO$_2$, EDGAR CH$_4$, EDGAR N$_2$O, and EDGAR F-gases. \url{https://edgar.jrc.ec.europa.eu/dataset_ghg2025}
+
+\bibitem[Huang et al.(2023)]{Huang2023} Huang, L., Dong, D., \& Dong, X. (2023). Natural resources extraction, financial expansion and remittances: South Asian economies perspective of sustainable development. Resources Policy, 84, 103767. \url{https://doi.org/10.1016/j.resourpol.2023.103767}
+
+\bibitem[Islam(2022)]{Islam2022} Islam, M. S. (2022). Do personal remittances cause environmental pollution? Evidence from the top eight remittance-receiving countries. Environmental Science and Pollution Research, 29(24), 35768--35779. \url{https://doi.org/10.1007/s11356-021-18175-x}
+
+\bibitem[Khatri et al.(2025)]{Khatri2025} Khatri, B. B., Timsina, T. R., Sapkota, K. N., \& Acharya, P. (2025). Relationship between remittances and carbon emissions: An evidence of top five remittance-receiving countries. Environmental Economics, 16(1), 59--77. \url{https://doi.org/10.21511/ee.16(1).2025.05}
+
+\bibitem[Li and Yang(2023)]{LiYang2023} Li, X., \& Yang, L. (2023). Natural resources, remittances and carbon emissions: A Dutch Disease perspective with remittances for South Asia. Resources Policy, 85, 104001. \url{https://doi.org/10.1016/j.resourpol.2023.104001}
+
+\bibitem[Mazhar et al.(2022)]{Mazhar2022} Mazhar, M., Majeed, M. T., \& Hussain, Z. (2022). Remittance inflows, technological innovations, financial development and ecological footprint: A global analysis using PSQR approach. Pakistan Journal of Commerce and Social Sciences, 16(3), 424--451. \url{https://doi.org/10.64534/Commer.2022.106}
+
+\bibitem[Neog and Yadava(2020)]{NeogYadava2020} Neog, Y., \& Yadava, A. K. (2020). Nexus among CO2 emissions, remittances, and financial development: A NARDL approach for India. Environmental Science and Pollution Research, 27(35), 44470--44481. \url{https://doi.org/10.1007/s11356-020-10198-0}
+
+\bibitem[Nickell(1981)]{Nickell1981} Nickell, S. (1981). Biases in dynamic models with fixed effects. Econometrica, 49(6), 1417--1426. \url{https://doi.org/10.2307/1911408}
+
+
+\bibitem[Oben et al.(2025)]{Oben2025} Oben, R. J., Abubakar, R., Seraj, M., Ey\"upoglu, \c{S}. Z., \& \"Ozdamli, F. (2025). Financial development and climate change in Morocco: Symmetric and asymmetric environmental effects. SN Business \& Economics, 5, 205. \url{https://doi.org/10.1007/s43546-025-00977-7}
+
+\bibitem[Pesaran(2006)]{Pesaran2006} Pesaran, M. H. (2006). Estimation and inference in large heterogeneous panels with a multifactor error structure. Econometrica, 74(4), 967--1012. \url{https://doi.org/10.1111/j.1468-0262.2006.00692.x}
+
+\bibitem[Pesaran(2007)]{Pesaran2007} Pesaran, M. H. (2007). A simple panel unit root test in the presence of cross-section dependence. Journal of Applied Econometrics, 22(2), 265--312. \url{https://doi.org/10.1002/jae.951}
+
+\bibitem[Rahaman and Islam(2024)]{RahamanIslam2024} Rahaman, S. H., \& Islam, M. S. (2024). Impact of foreign remittances, disaggregated energy use, on environmental pollution in the top recipient countries for remittances. OPEC Energy Review, 48(4), 326--342. \url{https://doi.org/10.1111/opec.12316}
+
+\bibitem[Rahman et al.(2023)]{Rahman2023} Rahman, Z. U., Cai, H., \& Ahmad, M. (2023). A new look at the remittances-FDI-energy-environment nexus in the case of selected Asian nations. The Singapore Economic Review, 68(1), 157--175. \url{https://doi.org/10.1142/S0217590819500176}
+
+\bibitem[Rani et al.(2023)]{Rani2023} Rani, T., Wang, F., Rauf, F., Ain, Q. U., \& Ali, H. (2023). Linking personal remittance and fossil fuels energy consumption to environmental degradation: Evidence from all SAARC countries. Environment, Development and Sustainability, 25(8), 8447--8468. \url{https://doi.org/10.1007/s10668-022-02407-2}
+
+\bibitem[Ritchie et al.(2023)]{Ritchie2023} Ritchie, H., Rosado, P., \& Roser, M. (2023). Energy. Our World in Data. \url{https://ourworldindata.org/energy}
+
+
+\bibitem[Sadekin(2025)]{Sadekin2025} Sadekin, M. N. (2025). Analyzing the impact of remittance and electricity consumption on ecological footprint in South Asia: The role of globalization using panel ARDL and MMQR method. Discover Sustainability, 6(1), 301. \url{https://doi.org/10.1007/s43621-025-01087-y}
+
+\bibitem[Seraj and Seraj(2025)]{Seraj2025} Seraj, M., \& Seraj, F. T. (2025). The impact of sustainable financial development and green energy transition on climate change in the world's highest carbon-emitting countries. Sustainability, 17(9), 3781. \url{https://doi.org/10.3390/su17093781}
+
+\bibitem[Streimikiene(2023)]{Streimikiene2023} Streimikiene, D. (2023). Transformative changes towards carbon neutral society: Barriers and drivers. Contemporary Economics, 17(3), 351--360. \url{https://doi.org/10.5709/ce.1897-9254.515}
+
+\bibitem[Streimikiene and Kyriakopoulos(2025)]{StreimikieneKyriakopoulos2025} Streimikiene, D., \& Kyriakopoulos, G. L. (2025). Climate change performance of Baltic States based on global climate change indices. Contemporary Economics, 19(3), 355--370. \url{https://doi.org/10.5709/ce.1897-9254.571}
+
+\bibitem[Tamazian et al.(2009)]{Tamazian2009} Tamazian, A., Chousa, J. P., \& Vadlamannati, K. C. (2009). Does higher economic and financial development lead to environmental degradation: Evidence from BRIC countries. Energy Policy, 37(1), 246--253. \url{https://doi.org/10.1016/j.enpol.2008.08.025}
+
+\bibitem[Uche(2022)]{Uche2022} Uche, E. (2022). Strategic pathways to combating remittance-induced carbon emissions; the imperatives of renewable energy, structural transformations, urbanization and human development. Energy Sources, Part B: Economics, Planning, and Policy, 17(1), 2141375. \url{https://doi.org/10.1080/15567249.2022.2141375}
+
+\bibitem[Umair et al.(2023)]{Umair2023} Umair, M., Yousuf, M. U., Ul-Haq, J., Hussain, Z., \& Visas, H. (2023). Revisiting the environmental impact of renewable energy, non-renewable energy, remittances, and economic growth: CO2 emissions versus ecological footprint for top remittance-receiving countries. Environmental Science and Pollution Research, 30(23), 63565--63579. \url{https://doi.org/10.1007/s11356-023-26812-w}
+
+\bibitem[Usman and Jahanger(2021)]{UsmanJahanger2021} Usman, M., \& Jahanger, A. (2021). Heterogeneous effects of remittances and institutional quality in reducing environmental deficit in the presence of EKC hypothesis: A global study with the application of panel quantile regression. Environmental Science and Pollution Research, 28(28), 37292--37310. \url{https://doi.org/10.1007/s11356-021-13216-x}
+
+\bibitem[Wada(2025)]{Wada2025} Wada, I. (2025). Dynamic environmental convergence in top remittance economies: The role of total factor productivity, personal remittances, and renewable energy consumption. Journal of the Knowledge Economy, 16, 17869--17911. \url{https://doi.org/10.1007/s13132-024-02537-0}
+
+\bibitem[Wang et al.(2021)]{Wang2021} Wang, Z., Zaman, S., Zaman, Q. U., \& Rasool, S. F. (2021). Impact of remittances on carbon emission: Fresh evidence from a panel of five remittance-receiving countries. Environmental Science and Pollution Research, 28(37), 52418--52430. \url{https://doi.org/10.1007/s11356-021-14412-5}
+
+\bibitem[Westerlund(2007)]{Westerlund2007} Westerlund, J. (2007). Testing for error correction in panel data. Oxford Bulletin of Economics and Statistics, 69(6), 709--748. \url{https://doi.org/10.1111/j.1468-0084.2007.00477.x}
+
+\bibitem[World Bank(n.d.)]{WorldBankWDI} World Bank. (n.d.). World Development Indicators [database]. \url{https://databank.worldbank.org/source/world-development-indicators}
+
+
+\bibitem[Yang et al.(2021)]{Yang2021} Yang, B., Jahanger, A., \& Ali, M. (2021). Remittance inflows affect the ecological footprint in BICS countries: Do technological innovation and financial development matter? Environmental Science and Pollution Research, 28(18), 23482--23500. \url{https://doi.org/10.1007/s11356-021-12400-3}
+
+\bibitem[Zafar et al.(2022)]{Zafar2022} Zafar, M. W., Saleem, M. M., Destek, M. A., \& Caglar, A. E. (2022). The dynamic linkage between remittances, export diversification, education, renewable energy consumption, economic growth, and CO2 emissions in top remittance-receiving countries. Sustainable Development, 30(1), 165--175. \url{https://doi.org/10.1002/sd.2236}
+
+\bibitem[Zaidi et al.(2019)]{Zaidi2019} Zaidi, S. A. H., Zafar, M. W., Shahbaz, M., \& Hou, F. (2019). Dynamic linkages between globalization, financial development and carbon emissions: Evidence from Asia Pacific Economic Cooperation countries. Journal of Cleaner Production, 228, 533--543.  \url{https://doi.org/10.1016/j.jclepro.2019.04.210}
+
+\bibitem[Zhang et al.(2022)]{Zhang2022} Zhang, L., Yang, B., \& Jahanger, A. (2022). The role of remittance inflow and renewable and non-renewable energy consumption in the environment: Accounting ecological footprint indicator for top remittance-receiving countries. Environmental Science and Pollution Research, 29(11), 15915--15930. \url{https://doi.org/10.1007/s11356-021-16545-z}
+
+\bibitem[Zhao et al.(2021)]{Zhao2021} Zhao, J., Zhao, Z., \& Zhang, H. (2021). The impact of growth, energy and financial development on environmental pollution in China: New evidence from a spatial econometric analysis. Energy Economics, 93, 104506. \url{https://doi.org/10.1016/j.eneco.2019.104506}
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+\section{Supplementary empirical results}
+
+The appendix contains the diagnostic and sensitivity evidence referenced in the empirical application. These materials are reported to make the small cross-sectional dimension, alternative centering, lag choices, source-vintage coverage, and country heterogeneity transparent.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Variance-inflation diagnostics for interaction specifications}
+\label{tab:A1_vif}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+Specification & Variable & VIF \\
+\midrule
+Raw interaction & FD & 3.843 \\
+Raw interaction & REM & 9.785 \\
+Raw interaction & FD $\times$ REM & 14.549 \\
+Raw interaction & $\ln GDPpc$ & 3.249 \\
+Raw interaction & $\ln ENpc$ & 3.872 \\
+Grand-mean centered interaction & FD (centered) & 2.376 \\
+Grand-mean centered interaction & REM (centered) & 3.506 \\
+Grand-mean centered interaction & Centered interaction & 2.916 \\
+Grand-mean centered interaction & $\ln GDPpc$ & 3.249 \\
+Grand-mean centered interaction & $\ln ENpc$ & 3.872 \\
+Within-country centered interaction & FD (within-centered) & 2.588 \\
+Within-country centered interaction & REM (within-centered) & 2.148 \\
+Within-country centered interaction & Within-centered interaction & 2.210 \\
+Within-country centered interaction & $\ln GDPpc$ & 3.537 \\
+Within-country centered interaction & $\ln ENpc$ & 5.466 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Centering is used to reduce non-essential multicollinearity associated with the product term; it does not eliminate structural correlation among the regressors.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Cross-sectional dependence in the observed series}
+\label{tab:A2_cd}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+Variable & Breusch--Pagan LM & $p$-value & Sig. \\
+\midrule
+$\ln CO_2$ & 274.5209 & $<0.001$ & *** \\
+FD & 126.0518 & $<0.001$ & *** \\
+REM & 139.2185 & $<0.001$ & *** \\
+FD $\times$ REM (centered) & 79.7951 & $<0.001$ & *** \\
+$\ln GDPpc$ & 278.5123 & $<0.001$ & *** \\
+$\ln ENpc$ & 230.1457 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The null hypothesis is cross-sectional independence. All reported series reject the null at conventional levels.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{CIPS unit-root results using BIC lag selection}
+\label{tab:A3_cips}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+Variable & Level lag & Level CIPS & Sig. & Diff. lag & First-diff. CIPS & Sig. & Decision \\
+\midrule
+$\ln CO_2$ & 0 & -2.0997 &  & 0 & -5.7550 & *** & I(1) \\
+FD & 0 & -1.7461 &  & 0 & -5.7428 & *** & I(1) \\
+REM & 0 & -2.1055 &  & 0 & -4.9203 & *** & I(1) \\
+FD $\times$ REM & 0 & -2.2966 &  & 0 & -4.3530 & *** & I(1) \\
+$\ln GDPpc$ & 0 & -2.9842 & ** & 0 & -3.7803 & *** & I(0) \\
+$\ln ENpc$ & 0 & -2.0218 &  & 0 & -5.3359 & *** & I(1) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Lag candidates 0--2 are compared on a common effective sample using BIC. At the selected lag, the CIPS statistic is evaluated on the largest usable sample. For lag zero, significance symbols follow the published Pesaran critical-value convention rather than imputed $p$-values. With $N=5$, the classifications are treated as diagnostic.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{CIPS lag-sensitivity calculations}
+\label{tab:A4_cips_sens}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Variable & Form & Lag & CIPS & Mean BIC \\
+\midrule
+$\ln CO_2$ & Level & 0 & -1.9087 & -60.4416 \\
+$\ln CO_2$ & First difference & 0 & -5.2271 & -57.0903 \\
+$\ln CO_2$ & Level & 1 & -1.6352 & -56.7651 \\
+$\ln CO_2$ & First difference & 1 & -3.0206 & -55.1054 \\
+$\ln CO_2$ & Level & 2 & -1.8165 & -54.7138 \\
+$\ln CO_2$ & First difference & 2 & -2.8006 & -50.7182 \\
+FD & Level & 0 & -1.8585 & 152.0905 \\
+FD & First difference & 0 & -5.5304 & 147.7897 \\
+FD & Level & 1 & -1.8573 & 152.6777 \\
+FD & First difference & 1 & -3.1147 & 152.1101 \\
+FD & Level & 2 & -1.6078 & 156.1762 \\
+FD & First difference & 2 & -2.4193 & 157.0313 \\
+REM & Level & 0 & -2.3015 & 35.7116 \\
+REM & First difference & 0 & -4.5745 & 38.2707 \\
+REM & Level & 1 & -2.4994 & 39.5498 \\
+REM & First difference & 1 & -3.3068 & 43.3334 \\
+REM & Level & 2 & -2.3777 & 44.4130 \\
+REM & First difference & 2 & -2.6149 & 48.3593 \\
+FD $\times$ REM & Level & 0 & -2.2756 & 249.7718 \\
+FD $\times$ REM & First difference & 0 & -4.1712 & 243.8970 \\
+FD $\times$ REM & Level & 1 & -2.5769 & 253.2951 \\
+FD $\times$ REM & First difference & 1 & -3.4091 & 248.1894 \\
+FD $\times$ REM & Level & 2 & -2.7087 & 255.6875 \\
+FD $\times$ REM & First difference & 2 & -2.9134 & 249.9583 \\
+$\ln GDPpc$ & Level & 0 & -3.1795 & -142.2832 \\
+$\ln GDPpc$ & First difference & 0 & -3.5769 & -130.7076 \\
+$\ln GDPpc$ & Level & 1 & -2.7397 & -137.8825 \\
+$\ln GDPpc$ & First difference & 1 & -2.6213 & -125.3425 \\
+$\ln GDPpc$ & Level & 2 & -2.9305 & -134.8061 \\
+$\ln GDPpc$ & First difference & 2 & -2.5123 & -121.7144 \\
+$\ln ENpc$ & Level & 0 & -1.9399 & -67.1746 \\
+$\ln ENpc$ & First difference & 0 & -4.9198 & -62.0853 \\
+$\ln ENpc$ & Level & 1 & -1.6981 & -61.7554 \\
+$\ln ENpc$ & First difference & 1 & -3.2280 & -57.2962 \\
+$\ln ENpc$ & Level & 2 & -1.7415 & -57.9966 \\
+$\ln ENpc$ & First difference & 2 & -2.8273 & -53.5027 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Lag candidates 0, 1, and 2 are compared on a common effective sample solely for lag selection. These common-sample CIPS statistics therefore need not equal the final selected-lag statistics in Appendix Table~\ref{tab:A3_cips}, which are evaluated on the largest usable sample. The selected primary lag is zero for each variable/form.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Residual cross-sectional dependence diagnostics}
+\label{tab:A5_resid}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Model & Test & Statistic & $p$-value & Sig. \\
+\midrule
+FE-DK & Breusch-Pagan LM test & 48.5497 & $<0.001$ & *** \\
+FE-DK & Pesaran CD test & -3.6697 & 0.0002 & *** \\
+CCE-MG & Pesaran CD test & -0.8958 & 0.3703 &  \\
+Pooled CCE & Pesaran CD test & -3.9939 & $<0.001$ & *** \\
+CCE-MG, within-country centered & Pesaran CD test & -1.0106 & 0.3122 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} A non-rejection is interpreted as no statistically detectable remaining residual cross-sectional dependence under the reported test, not as proof of independence.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Within-country-centered interaction robustness}
+\label{tab:A6_within}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+Model & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+CCE-MG & FD (within-centered) & 0.0007 & 0.0037 & 0.8488 &  \\
+CCE-MG & REM (within-centered) & 0.0541 & 0.0397 & 0.1731 &  \\
+CCE-MG & FD $\times$ REM (within-centered) & -6.98$\times 10^{-5}$ & 0.0012 & 0.9541 &  \\
+CCE-MG & $\ln GDPpc$ & 0.4701 & 0.3076 & 0.1264 &  \\
+CCE-MG & $\ln ENpc$ & 0.6748 & 0.1230 & $<0.001$ & *** \\
+FE-DK & FD (within-centered) & 0.0009 & 0.0011 & 0.4474 &  \\
+FE-DK & REM (within-centered) & -0.0052 & 0.0030 & 0.0881 & * \\
+FE-DK & FD $\times$ REM (within-centered) & 0.0004 & 0.0002 & 0.0534 & * \\
+FE-DK & $\ln GDPpc$ & -0.2209 & 0.0539 & $<0.001$ & *** \\
+FE-DK & $\ln ENpc$ & 0.9368 & 0.0338 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The robustness specification centers FD and REM around country-specific means. The interaction is not significant at 5\% under either estimator.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{FE-DK bandwidth sensitivity}
+\label{tab:A7_fedk}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+DK lag & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+1 & FD (centered) & 0.0012 & 0.0008 & 0.1354 &  \\
+1 & REM (centered) & -0.0130 & 0.0033 & 0.0001 & *** \\
+1 & FD $\times$ REM & 0.0002 & 0.0001 & 0.1166 &  \\
+1 & $\ln GDPpc$ & -0.2439 & 0.0480 & $<0.001$ & *** \\
+1 & $\ln ENpc$ & 0.9205 & 0.0297 & $<0.001$ & *** \\
+2 & FD (centered) & 0.0012 & 0.0009 & 0.1822 &  \\
+2 & REM (centered) & -0.0130 & 0.0036 & 0.0004 & *** \\
+2 & FD $\times$ REM & 0.0002 & 0.0001 & 0.1510 &  \\
+2 & $\ln GDPpc$ & -0.2439 & 0.0530 & $<0.001$ & *** \\
+2 & $\ln ENpc$ & 0.9205 & 0.0291 & $<0.001$ & *** \\
+3 & FD (centered) & 0.0012 & 0.0009 & 0.1900 &  \\
+3 & REM (centered) & -0.0130 & 0.0037 & 0.0006 & *** \\
+3 & FD $\times$ REM & 0.0002 & 0.0001 & 0.1591 &  \\
+3 & $\ln GDPpc$ & -0.2439 & 0.0566 & $<0.001$ & *** \\
+3 & $\ln ENpc$ & 0.9205 & 0.0292 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Coefficient estimates are unchanged across lag truncations because only the covariance estimator changes; inference is shown for lags 1--3.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{CS-ARDL cross-sectional-average lag sensitivity}
+\label{tab:A8_csardl}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Cross-sectional-average lag & Component & Variable & Estimate & Std. error & $p$-value & Sig. \\
+\midrule
+1 & Short run & $\ln CO_{2,t-1}$ & 0.1816 & 0.0679 & 0.0075 & *** \\
+1 & Short run & FD (centered) & 0.0252 & 0.0153 & 0.0992 & * \\
+1 & Short run & REM (centered) & 0.0167 & 0.0081 & 0.0385 & ** \\
+1 & Short run & FD $\times$ REM & 0.0029 & 0.0035 & 0.4147 &  \\
+1 & Short run & $\ln GDPpc$ & 0.4433 & 0.3639 & 0.2231 &  \\
+1 & Short run & $\ln ENpc$ & 0.6275 & 0.1198 & $<0.001$ & *** \\
+1 & Adjustment & Adjustment & -0.8184 & 0.0759 & $<0.001$ & *** \\
+1 & Long run & FD (centered) & 0.0293 & 0.0180 & 0.1033 &  \\
+1 & Long run & REM (centered) & 0.0206 & 0.0107 & 0.0543 & * \\
+1 & Long run & FD $\times$ REM & 0.0025 & 0.0044 & 0.5714 &  \\
+1 & Long run & $\ln GDPpc$ & 0.5652 & 0.4748 & 0.2339 &  \\
+1 & Long run & $\ln ENpc$ & 0.7405 & 0.1001 & $<0.001$ & *** \\
+2 & Short run & $\ln CO_{2,t-1}$ & 0.0940 & 0.1477 & 0.5246 &  \\
+2 & Short run & FD (centered) & 0.0150 & 0.0105 & 0.1526 &  \\
+2 & Short run & REM (centered) & 0.0100 & 0.0096 & 0.2981 &  \\
+2 & Short run & FD $\times$ REM & 0.0004 & 0.0032 & 0.8922 &  \\
+2 & Short run & $\ln GDPpc$ & 0.5971 & 0.7962 & 0.4533 &  \\
+2 & Short run & $\ln ENpc$ & 0.6618 & 0.1285 & $<0.001$ & *** \\
+2 & Adjustment & Adjustment & -0.9060 & 0.1651 & $<0.001$ & *** \\
+2 & Long run & FD (centered) & 0.0202 & 0.0146 & 0.1673 &  \\
+2 & Long run & REM (centered) & 0.0003 & 0.0151 & 0.9838 &  \\
+2 & Long run & FD $\times$ REM & -0.0026 & 0.0071 & 0.7199 &  \\
+2 & Long run & $\ln GDPpc$ & 1.2170 & 1.2112 & 0.3150 &  \\
+2 & Long run & $\ln ENpc$ & 0.6915 & 0.1257 & $<0.001$ & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Cross-sectional-average lag 1 is primary and lag 2 is the reported sensitivity check. The interaction is not significant in either short-run or long-run component.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Small-$N$ inference sensitivity for CCE-MG}
+\label{tab:A9_smallN}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Variable & Estimate & Std. error & Estimator $p$ & $t_4$ $p$ & $t_4$ CI low & $t_4$ CI high \\
+\midrule
+FD (centered) & 0.0067 & 0.0045 & 0.1391 & 0.2132 & -0.0059 & 0.0193 \\
+REM (centered) & 0.0538 & 0.0456 & 0.2379 & 0.3033 & -0.0727 & 0.1802 \\
+FD $\times$ REM & -7.67$\times 10^{-5}$ & 0.0013 & 0.9520 & 0.9549 & -0.0036 & 0.0035 \\
+$\ln GDPpc$ & 0.4433 & 0.3057 & 0.1470 & 0.2206 & -0.4054 & 1.2920 \\
+$\ln ENpc$ & 0.6813 & 0.1134 & $<0.001$ & 0.0039 & 0.3664 & 0.9962 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The $t(N-1)$ calculation is a sensitivity analysis only and is not presented as a replacement for the estimator's native inference.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Country-specific coefficients underlying the CCE-MG average}
+\label{tab:A10_country}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+Country & Variable & Point estimate \\
+\midrule
+Bangladesh & FD (centered) & 0.0136 \\
+Bangladesh & REM (centered) & 0.0145 \\
+Bangladesh & FD $\times$ REM & -0.0030 \\
+Bangladesh & $\ln GDPpc$ & 0.0986 \\
+Bangladesh & $\ln ENpc$ & 0.4791 \\
+India & FD (centered) & 0.0039 \\
+India & REM (centered) & 0.0128 \\
+India & FD $\times$ REM & 0.0005 \\
+India & $\ln GDPpc$ & 0.1106 \\
+India & $\ln ENpc$ & 1.0473 \\
+Maldives & FD (centered) & 0.0167 \\
+Maldives & REM (centered) & 0.2311 \\
+Maldives & FD $\times$ REM & 0.0044 \\
+Maldives & $\ln GDPpc$ & -0.1904 \\
+Maldives & $\ln ENpc$ & 0.8398 \\
+Nepal & FD (centered) & 0.0086 \\
+Nepal & REM (centered) & 0.0376 \\
+Nepal & FD $\times$ REM & -0.0006 \\
+Nepal & $\ln GDPpc$ & 1.5338 \\
+Nepal & $\ln ENpc$ & 0.5725 \\
+Pakistan & FD (centered) & -0.0092 \\
+Pakistan & REM (centered) & -0.0272 \\
+Pakistan & FD $\times$ REM & -0.0018 \\
+Pakistan & $\ln GDPpc$ & 0.6639 \\
+Pakistan & $\ln ENpc$ & 0.4679 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} These are point estimates reported to make heterogeneity and the small cross-sectional dimension transparent; country-level significance is not inferred from this table.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Leave-one-country-out CCE-MG interaction sensitivity}
+\label{tab:A11_loo}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+Country omitted & Interaction estimate & Std. error & $p$-value & Sig. \\
+\midrule
+Bangladesh & 0.0009 & 0.0013 & 0.5263 &  \\
+India & -0.0004 & 0.0015 & 0.7939 &  \\
+Maldives & -0.0006 & 0.0010 & 0.5091 &  \\
+Nepal & -0.0015 & 0.0009 & 0.0865 & * \\
+Pakistan & 0.0004 & 0.0013 & 0.7833 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The sign of the interaction changes across omissions and no leave-one-out estimate is significant at 5\%.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Illustrative marginal effect of remittances across financial-development levels}
+\label{tab:A12_mrem}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccc}
+\toprule
+FD percentile & Centered FD & Effect of REM & Std. error & Normal $p$ & 95\% CI low & 95\% CI high & $t_4$ $p$ & $t_4$ CI low & $t_4$ CI high \\
+\midrule
+10\% & -17.5812 & 0.0551 & 0.0274 & 0.0443 & 0.0014 & 0.1088 & 0.1146 & -0.0210 & 0.1312 \\
+25\% & -11.8976 & 0.0547 & 0.0327 & 0.0945 & -0.0094 & 0.1188 & 0.1698 & -0.0361 & 0.1454 \\
+50\% & -4.7709 & 0.0541 & 0.0402 & 0.1782 & -0.0247 & 0.1329 & 0.2494 & -0.0575 & 0.1658 \\
+75\% & 7.5495 & 0.0532 & 0.0543 & 0.3277 & -0.0533 & 0.1597 & 0.3831 & -0.0977 & 0.2040 \\
+90\% & 18.9001 & 0.0523 & 0.0680 & 0.4415 & -0.0809 & 0.1855 & 0.4844 & -0.1364 & 0.2410 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The normal delta-method interval is complemented by a $t_4$ sensitivity interval. Because the interaction is not robustly significant, these marginal effects are illustrative.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Illustrative marginal effect of financial development across remittance levels}
+\label{tab:A13_mfd}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccc}
+\toprule
+REM percentile & Centered REM & Effect of FD & Std. error & Normal $p$ & 95\% CI low & 95\% CI high & $t_4$ $p$ & $t_4$ CI low & $t_4$ CI high \\
+\midrule
+10\% & -5.6170 & 0.0071 & 0.0066 & 0.2816 & -0.0059 & 0.0201 & 0.3423 & -0.0113 & 0.0255 \\
+25\% & -4.3078 & 0.0070 & 0.0054 & 0.1938 & -0.0036 & 0.0176 & 0.2636 & -0.0080 & 0.0221 \\
+50\% & -2.5514 & 0.0069 & 0.0043 & 0.1082 & -0.0015 & 0.0153 & 0.1835 & -0.0050 & 0.0188 \\
+75\% & 0.5279 & 0.0067 & 0.0049 & 0.1703 & -0.0029 & 0.0162 & 0.2422 & -0.0068 & 0.0202 \\
+90\% & 12.6358 & 0.0057 & 0.0185 & 0.7567 & -0.0305 & 0.0420 & 0.7722 & -0.0457 & 0.0571 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} Normal delta-method and $t_4$ sensitivity intervals are reported. All $t_4$ intervals include zero.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Model-specific effective sample size and reported fit statistics}
+\label{tab:A14_fit}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+Model & Effective observations & Reported $R^2$ \\
+\midrule
+FE-DK & 155 & 0.9191 \\
+CCE-MG & 155 & 0.9971 \\
+Pooled CCE & 155 & 0.9961 \\
+CCE-MG, within-country centered & 155 & 0.9971 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} The statistics are reported for transparency and are not used to rank estimators because their interpretation is not identical across model classes.
+\end{minipage}
+\end{table}
+
+\begin{landscape}
+\begin{table}[!htbp]
+\centering
+\tiny
+\caption{Current-release data-coverage assessment for SAARC economies}
+\label{tab:A15_elig}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+Country & CO$_2$: $n$; missing years & FD: $n$; missing years & REM: $n$; missing years & GDP: $n$; missing years & EN: $n$; missing years & Complete years & Balanced \\
+\midrule
+Afghanistan & 31; -- & 15; 1993--2005, 2021--2023 & 13; 1993--2007, 2021--2023 & 24; 1993--1999 & 31; -- & 13 & No \\
+Bangladesh & 31; -- & 31; -- & 31; -- & 31; -- & 31; -- & 31 & Yes \\
+Bhutan & 31; -- & 31; -- & 18; 1993--2005 & 31; -- & 31; -- & 18 & No \\
+India & 31; -- & 31; -- & 31; -- & 31; -- & 31; -- & 31 & Yes \\
+Maldives & 31; -- & 20; 1993--2003 & 31; -- & 31; -- & 31; -- & 20 & No \\
+Nepal & 31; -- & 31; -- & 31; -- & 31; -- & 31; -- & 31 & Yes \\
+Pakistan & 31; -- & 31; -- & 31; -- & 31; -- & 31; -- & 31 & Yes \\
+Sri Lanka & 31; -- & 27; 2020--2023 & 31; -- & 31; -- & 31; -- & 27 & No \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{0.25em}
+\begin{minipage}{0.96\textwidth}\footnotesize
+\textit{Notes:} This table reports coverage in current public-source releases and does not redefine the study-vintage five-country analytical sample. Current-release coverage can differ from the historical source vintage used to construct the analytical dataset.
+\end{minipage}
+\end{table}
+\end{landscape}
+
+
+\clearpage
+\section{Supplementary figures}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figA1_core_variables.png}
+\caption{Evolution of environmental, financial, remittance, and energy indicators in the five-country study-vintage analytical panel.}
+\label{fig:A1_core}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figA2_vif.png}
+\caption{Variance-inflation diagnostics for raw, grand-mean-centered, and within-country-centered interaction specifications.}
+\label{fig:A2_vif}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figA3_country_specific_interaction.png}
+\caption{Country-specific CCE interaction point estimates. These are descriptive point estimates underlying the mean-group average and are not country-level significance tests.}
+\label{fig:A3_country}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figA4_energy_co2_association.png}
+\caption{Descriptive association between energy consumption and CO$_2$ emissions by country. The fitted lines are descriptive and are not interpreted causally.}
+\label{fig:A4_energy}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figA5_marginal_REM_by_FD.png}
+\caption{Illustrative marginal effect of remittances across financial-development levels. The shaded region is the delta-method 95\% interval; small-$N$ sensitivity intervals are reported in Appendix Table~\ref{tab:A12_mrem}.}
+\label{fig:A5_marginal}
+\end{figure}
+
+\end{document}

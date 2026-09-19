@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the software repository and the associated manuscript."
+title: "Replication code for: The Moderating Role of Financial Development in the Remittance–Environment Nexus"
+type: software
+version: 1.0.0
+date-released: 2026-09-19
+authors:
+  - family-names: "Şeyranlıoğlu"
+    given-names: "Onur"
+    orcid: "https://orcid.org/0000-0002-1105-4034"
+  - family-names: "Sözen"
+    given-names: "Çağlar"
+    orcid: "https://orcid.org/0000-0002-3732-5058"
+abstract: "Single-file R pipeline and reproducibility materials for a panel analysis of financial development, remittances, and fossil CO2 emissions in selected SAARC economies, 1993–2023."
+keywords:
+  - remittances
+  - financial development
+  - carbon emissions
+  - SAARC
+  - CCE-MG
+  - CS-ARDL
+  - panel econometrics
+repository-code: "https://github.com/caglarsozen/saarc-remittance-fd-co2-replication"

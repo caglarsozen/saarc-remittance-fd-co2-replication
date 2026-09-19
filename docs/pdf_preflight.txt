@@ -1,0 +1,7 @@
+PDF: SAARC_revised_manuscript_FINAL_v6.pdf
+Pages: 30
+Encrypted: False
+Openable: True
+Likely scanned: False
+Visual inspection: PASS — no clipping/overlap detected.
+Final pdflatex pass: PASS (exit code 0; no unresolved-reference/citation or box warnings detected).

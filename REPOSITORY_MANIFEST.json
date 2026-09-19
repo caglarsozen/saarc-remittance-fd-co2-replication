@@ -1,0 +1,116 @@
+{
+  "repository": "https://github.com/caglarsozen/saarc-remittance-fd-co2-replication",
+  "release": "v1.0.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 417,
+      "sha256": "957c5006da97107b332605e0dd22c451b1cf6ed1a4f1529bd1445cdf7c748c8f"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 922,
+      "sha256": "1400713cf8f22067438b7b098e1070071c2a8f582d48609b60a881908f563e6a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4344,
+      "sha256": "5c2b3239f02cbbb837dd67d63d264e866f03a0abd7eda2039de1cf56b0f719f3"
+    },
+    {
+      "path": "RELEASE_NOTES_v1.0.0.md",
+      "bytes": 751,
+      "sha256": "e6f48eb3b1d65732b198c71b252e9d067e36bc0d571a1eea4162cea8b97425fc"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "bytes": 2496,
+      "sha256": "b226e0fb0130109e944cb74a358d9857541df269ea78afebfeca4b6e75db1f9c"
+    },
+    {
+      "path": "code/SAARC_replication_pipeline.R",
+      "bytes": 157511,
+      "sha256": "0b0009aa0aea0214bd87d7e1e9822ce6724441a4f1472b00c8bf03bf5f7117d3"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 1709,
+      "sha256": "97af9b4e13771d486b951826df0bd4b3ff64d9fd0e702e570bf2e0c75bdec3dc"
+    },
+    {
+      "path": "docs/APPENDIX_REFERENCE_MAP.csv",
+      "bytes": 786,
+      "sha256": "6a3d9a0cf9f6ab8764ecec763917a004d58de9f54b4755f46f8a652adf949d69"
+    },
+    {
+      "path": "docs/MANUSCRIPT_AUDIT.txt",
+      "bytes": 3983,
+      "sha256": "ce3ae137080dfc7773dd9e1dbfd5dc99142280082a7b6e929c95fd899b7873fd"
+    },
+    {
+      "path": "docs/MANUSCRIPT_QA_REPORT.txt",
+      "bytes": 6696,
+      "sha256": "f1fdf62c5df0d67bd278c944939b1ee9a330b3e00ccbd6156d76d55db112c424"
+    },
+    {
+      "path": "docs/QA_SUMMARY.json",
+      "bytes": 1767,
+      "sha256": "ec54593098f2776fe528a2995a896e19587291448c43350b11cdbdd3ab856c61"
+    },
+    {
+      "path": "docs/SHA256SUMS.txt",
+      "bytes": 1466,
+      "sha256": "8a921421efe54442cf9f1e24466021f043cf83d4a23b89ed629f8dab3d275713"
+    },
+    {
+      "path": "docs/pdf_preflight.txt",
+      "bytes": 265,
+      "sha256": "cd2d915d47ce92adaf0cb486d98b00797c83fc724e916a8f3b310469bef6bda1"
+    },
+    {
+      "path": "figures/fig01_main_coefficients.png",
+      "bytes": 184160,
+      "sha256": "cda2e84f8384b4ef3332c69b05b93523b02a097fffae6536c8f9d9d07310aa03"
+    },
+    {
+      "path": "figures/fig02_loo_interaction.png",
+      "bytes": 130108,
+      "sha256": "1f13cc7c2a50534de00d79400ff8e06049390d363b87df80d2e58c642b2e0dff"
+    },
+    {
+      "path": "figures/figA1_core_variables.png",
+      "bytes": 351833,
+      "sha256": "6a7c4e9ada4a358b5a898094129220605899ec7b55a5b53e2b6bb09e118d6923"
+    },
+    {
+      "path": "figures/figA2_vif.png",
+      "bytes": 161033,
+      "sha256": "f20f876c24b04544bf20c439eec3d9e02791f966370dede6227e7bb42c178b20"
+    },
+    {
+      "path": "figures/figA3_country_specific_interaction.png",
+      "bytes": 132571,
+      "sha256": "dfba06976508c604a0fd4c832d105636bbb75e7355e65d0ebb56ae9fc916ffa4"
+    },
+    {
+      "path": "figures/figA4_energy_co2_association.png",
+      "bytes": 282241,
+      "sha256": "a4bb7f75343c391daf2e54218531172b567fe24a9ea74f8c71c58dff516030eb"
+    },
+    {
+      "path": "figures/figA5_marginal_REM_by_FD.png",
+      "bytes": 206705,
+      "sha256": "1268a66ef365036d52df6e0964e4105e5bbf98a392e31cbb27d42f380acdba91"
+    },
+    {
+      "path": "manuscript/SAARC_manuscript_snapshot.pdf",
+      "bytes": 1583442,
+      "sha256": "afbdd4071afc5c64666bb6753535eab67fac742a51e09a98d26811f18dde4578"
+    },
+    {
+      "path": "manuscript/SAARC_manuscript_snapshot.tex",
+      "bytes": 90169,
+      "sha256": "76127d1c9e072be0be0383a066310ef9ccdab5da996ad66466805a3afc798e73"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+SAARC MANUSCRIPT FINAL v6 - FULL FINAL AUDIT
+
+SOURCE
+- Manuscript reviewed from abstract through bibliography and full appendix.
+- Final R-method lock checked against: SAARC_major_revision_v6_1_FINAL_CHECKED_execfix11_PUBLICATION_CLEAN.R
+
+1. ABSTRACT / FRONT MATTER
+- Abstract word count: 237 (target 200-250): PASS
+- Title/authors/affiliations/corresponding author retained.
+- Keywords and JEL classification present.
+
+2. STRUCTURE AND REPETITION
+- Introduction, theoretical framework, empirical literature/research gap, data/methodology, empirical results, discussion, conclusion/policy, limitations/future research, declarations, bibliography, and appendix are all present.
+- Discussion is interpretive/comparative; conclusion is synthetic/policy-oriented. No duplicated conclusion block was detected.
+- Main scientific language remains cautious: insignificance is not equated with absence of moderation.
+
+3. METHOD-CODE CONSISTENCY
+- Method-lock checks passed: 13/13
+  - PASS: Years 1993-2023
+  - PASS: Five-country universe
+  - PASS: CIPS lags 0-2
+  - PASS: FE-DK primary lag 2
+  - PASS: Westerlund bootstrap 1999
+  - PASS: Westerlund lag range 0-2 BIC
+  - PASS: CS-ARDL CSA lag 1 primary
+  - PASS: CS-ARDL lag 2 required sensitivity
+  - PASS: CS-ARDL lag 3 optional
+  - PASS: GDP constant 2015 USD
+  - PASS: FD exact WDI code
+  - PASS: REM exact WDI code
+  - PASS: PLM CIPS diagnostic not mandatory
+
+4. RESULTS CONSISTENCY
+- Key result checks passed: 8/8
+  - PASS: Primary interaction CCE-MG p=.952
+  - PASS: Pooled CCE interaction p=.839
+  - PASS: FE-DK interaction p=.151
+  - PASS: Per-capita FE-DK interaction p=.0388
+  - PASS: Westerlund Ga p=.0195
+  - PASS: AMG FD p=.0001
+  - PASS: LOO directional instability
+  - PASS: No causal overclaim on energy figure
+
+5. APPENDIX CROSS-REFERENCES
+- Appendix items: 20
+- Referenced in main text before \appendix: 20/20
+- Missing main-text appendix references: NONE
+- Detailed map: APPENDIX_REFERENCE_MAP.csv
+
+6. CITATIONS AND REFERENCES
+- Unique in-text citation keys: 43
+- Bibliography entries: 43
+- Missing bibliography entries: NONE
+- Uncited bibliography entries: NONE
+- EDGAR dataset portal updated to the official 2025 dataset page.
+- Recent 2025 references were spot-checked externally; no manuscript change was required beyond the EDGAR portal/citation precision update.
+
+7. LATEX / PDF QA
+- Duplicate labels: 0
+- Missing cross-references: 0
+- Included figures: 7
+- Missing figure files: 0
+- Internal/code-workflow terms found in manuscript: NONE
+- Meaningful LaTeX compile issues: NONE
+- PDF pages: 30
+- PDF preflight: openable, 30 pages, not encrypted, no structural warning reported.
+- Visual render inspection: all 30 pages reviewed at contact-sheet level; wide eligibility table and final marginal-effect figure additionally inspected at page level; no clipping/overlap detected.
+
+8. DECLARATIONS
+- Funding: present.
+- Competing interests: present.
+- Ethics approval: present.
+- Consent: present.
+- Data availability: present.
+- Code availability: present and intentionally remains 'available upon reasonable request' until the real GitHub repository is created.
+- Author contributions: present.
+- Generative-AI disclosure: present.
+
+9. REPOSITORY STATUS
+- No placeholder GitHub URL was inserted.
+- After the manuscript is locked, replace the current code-availability sentence with the real public GitHub URL (and optionally a Zenodo DOI for a tagged release).
+
+FINAL STATUS
+- Manuscript content/layout/reference audit: PASS.
+- Appendix main-text reference audit: PASS (20/20).
+- Method-code lock audit: PASS.
+- Ready for response-letter preparation and later GitHub repository insertion, without adding new models.
+
+RUNTIME NOTE
+- The LaTeX/PDF package was independently recompiled and re-audited on 2026-09-19.
+- The final R source was checked statically against the manuscript's locked settings/methods. Rscript is not installed in this QA environment, so the econometric pipeline was not freshly re-executed here.
