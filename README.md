@@ -11,7 +11,10 @@ This repository contains the analysis code and reproducibility materials for the
 ## Repository contents
 
 - `code/SAARC_replication_pipeline.R` — single-file R analysis and reproducibility pipeline.
-- `data/README.md` — input-data requirements and source-vintage notes. The frozen analytical dataset is **not** redistributed in this repository.
+- `data/archived_wdi_covariates.csv` — 155 archived observations of the WDI-attributed covariates (partial dataset; not sufficient alone for estimation).
+- `data/README.md` — data rights, variable definitions and unresolved historical provenance.
+- `results/` — verified GDP coefficients, interaction and Westerlund results from the final revision rerun.
+- `code/export_GDP_full_precision.R` — extraction from the two model objects after running the pipeline.
 - `figures/` — figures used in the manuscript.
 - `manuscript/` — LaTeX source and compiled manuscript snapshot prepared for the reproducibility release.
 - `docs/` — manuscript QA/audit records and Appendix-reference map.
@@ -54,7 +57,7 @@ The script writes CSV tables, LaTeX tables, figures, summaries, audits, and repl
 
 ## Data provenance and redistribution
 
-The reported panel combines publicly available source series from the World Bank World Development Indicators, Our World in Data, and IEA–EDGAR. The frozen analytical panel is not included here because the reported results are tied to a specific study-vintage extract and current public releases can contain retrospective revisions. See `data/README.md` for source details and the manuscript for variable definitions.
+The reported panel combines publicly available source series from the World Bank World Development Indicators, Our World in Data, and IEA–EDGAR. The WDI-attributed covariate subset is included. The complete analytical panels, which include transformed IEA–EDGAR emissions and OWID energy data, remain subject to applicable third-party terms. The partial dataset alone does not permit exact replication; contact the corresponding author to arrange permitted access. See `data/README.md` for source details. Earlier manuscript snapshots and release notes are historical, not the current revision.
 
 ## Reproducibility status
 
