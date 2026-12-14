@@ -1,13 +1,13 @@
 # ============================================================
-# SAARC MAJOR-REVISION PIPELINE v6.1 FINAL CHECKED — EXECUTION FIX 11 PUBLICATION CLEAN
+# SAARC REMITTANCE–FINANCIAL DEVELOPMENT–CO2 REPLICATION PIPELINE
 # ============================================================
 # Manuscript:
 #   The Moderating Role of Financial Development in the
 #   Remittance-Environment Nexus: Panel Evidence from
 #   Selected SAARC Economies
 #
-# Revision target:
-#   SN Business & Economics — four-reviewer major revision
+# Reproducibility target:
+#   Public replication of the manuscript results and robustness analyses
 #
 # Core research question:
 #   Does financial development (FD) moderate the association
@@ -84,7 +84,7 @@ MAIN_COUNTRIES <- c("Bangladesh", "India", "Maldives", "Nepal", "Pakistan")
 ALL_SAARC <- c("Afghanistan", "Bangladesh", "Bhutan", "India",
                "Maldives", "Nepal", "Pakistan", "Sri Lanka")
 
-# Reviewer-driven settings
+# Locked analysis settings
 CIPS_LAGS <- 0:2
 FE_DK_LAGS <- 1:3
 PRIMARY_DK_LAG <- 2L
@@ -386,7 +386,7 @@ if (!all(legacy_check$pass)) stop("Frozen data do not reproduce the submitted-ma
 # EXECUTION FIX 7:
 # The frozen submitted lnCO2 series is not assigned a source by assumption.
 # The pipeline now tests four public candidates:
-#   (i) IEA-EDGAR CO2 v4, EDGAR_2024_GHG (1970-2023),
+#   (i) IEA-EDGAR CO2 v3, EDGAR_2024_GHG (1970-2023),
 #   (ii) IEA-EDGAR CO2 v4, EDGAR_2025_GHG (1970-2024),
 #   (iii) World Bank WDI legacy CO2 indicators when available,
 #   (iv) current OWID CO2/GHG data.
@@ -442,7 +442,7 @@ variable_dictionary <- data.frame(
     "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS",
     "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS",
     "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
-    "https://github.com/owid/energy-data",
+    "https://owid-public.owid.io/data/energy/owid-energy-data.csv",
     "AUTO"
   ),
   stringsAsFactors = FALSE
@@ -580,10 +580,7 @@ write.csv(
 # 6.2 OWID Energy
 # -----------------------------
 
-owid_energy_url <- paste0(
-  "https://raw.githubusercontent.com/owid/energy-data/",
-  "master/owid-energy-data.csv"
-)
+owid_energy_url <- "https://owid-public.owid.io/data/energy/owid-energy-data.csv"
 
 owid_energy_raw <- tryCatch(
   read.csv(owid_energy_url,check.names=FALSE),
@@ -684,7 +681,7 @@ if (!inherits(owid_co2_raw,"error")) {
 edgar_release_specs <- data.frame(
   release=c("EDGAR_2024_GHG","EDGAR_2025_GHG"),
   candidate_name=c(
-    "IEA-EDGAR CO2 v4 (EDGAR_2024_GHG)",
+    "IEA-EDGAR CO2 v3 (EDGAR_2024_GHG)",
     "IEA-EDGAR CO2 v4 (EDGAR_2025_GHG)"
   ),
   url=c(
@@ -1529,6 +1526,7 @@ if (isTRUE(co2_source_verified) &&
   edgar_release <- if (
     grepl("EDGAR_2024_GHG",co2_source_selected)
   ) "EDGAR_2024_GHG" else "EDGAR_2025_GHG"
+  edgar_iea_version <- if (edgar_release=="EDGAR_2024_GHG") "v3" else "v4"
 
   variable_dictionary[
     variable_dictionary$Variable=="lnCO2",
@@ -1536,7 +1534,7 @@ if (isTRUE(co2_source_verified) &&
   ] <- list(
     "log(IEA-EDGAR fossil CO2 kton / 1000)",
     paste0(
-      "IEA-EDGAR CO2 v4, EDGAR Community GHG Database; ",
+      "IEA-EDGAR CO2 ", edgar_iea_version, ", EDGAR Community GHG Database; ",
       if (co2_source_exact_current_release) {
         paste0(edgar_release," current release")
       } else {
@@ -1547,7 +1545,7 @@ if (isTRUE(co2_source_verified) &&
       },
       " (European Commission JRC / IEA)"
     ),
-    "IEA-EDGAR CO2 v4",
+    paste0("IEA-EDGAR CO2 ", edgar_iea_version),
     if (edgar_release=="EDGAR_2024_GHG")
       "https://edgar.jrc.ec.europa.eu/dataset_ghg2024"
     else
@@ -1560,11 +1558,11 @@ if (isTRUE(co2_source_verified) &&
   ] <- list(
     "log((IEA-EDGAR fossil CO2 kton x 1000) / WDI population)",
     paste0(
-      "Derived robustness outcome: IEA-EDGAR CO2 v4 (",
+      "Derived robustness outcome: IEA-EDGAR CO2 ", edgar_iea_version, " (",
       edgar_release,
       ") / World Bank WDI population"
     ),
-    "IEA-EDGAR CO2 v4 + SP.POP.TOTL",
+    paste0("IEA-EDGAR CO2 ", edgar_iea_version, " + SP.POP.TOTL"),
     if (edgar_release=="EDGAR_2024_GHG")
       "https://edgar.jrc.ec.europa.eu/dataset_ghg2024"
     else
@@ -4695,7 +4693,7 @@ final_lock <- data.frame(
     "Further_model_expansion_allowed"
   ),
   Value=c(
-    "v6.1 FINAL CHECKED — EXECUTION FIX 11 PUBLICATION CLEAN",
+    "public replication pipeline 1.0.1",
     "FD x REM moderation of lnCO2",
     paste(MAIN_COUNTRIES,collapse="; "),
     "plm::pcce model='mg'",
@@ -5056,7 +5054,7 @@ write.csv(manifest[,c("relative_path","size_bytes")],
 # ============================================================
 
 cat("\n============================================================\n")
-cat("SAARC MAJOR-REVISION PIPELINE v6.1 FINAL CHECKED — EXECUTION FIX 11 PUBLICATION CLEAN COMPLETED\n")
+cat("SAARC REPLICATION PIPELINE 1.0.1 COMPLETED\n")
 cat("============================================================\n")
 cat("Output directory:",OUT_DIR,"\n")
 cat("Computational audit passed:",computational_audit_passed,"\n")
