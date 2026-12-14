@@ -1,0 +1,10 @@
+Model,Outcome,Component,p_value
+CCE-MG,log total fossil CO2,static,0.9520
+Pooled CCE,log total fossil CO2,static,0.8393
+FE-DK,log total fossil CO2,static,0.1510
+CS-ARDL,log total fossil CO2,short run,0.4147
+CS-ARDL,log total fossil CO2,long run,0.5714
+AMG,log total fossil CO2,mean group,0.9375
+CCE-MG,log fossil CO2 per capita,static,0.9595
+Pooled CCE,log fossil CO2 per capita,static,0.8824
+FE-DK,log fossil CO2 per capita,static,0.0388
